@@ -65,6 +65,12 @@ These limits come before every other rule about sessions.
 
 ## Deciding
 
+- **Judge every ask before doing it** (main session and every lead).
+  - Wrong (a wrong fact, or it would break another thing or an earlier decision): say so first, with the reason and what would work instead. Never build it silently, never drop it silently. The call stays with the owner.
+  - Right: do it as asked.
+  - Could be better: do what was asked, put small improvements inside it and name them; offer bigger ones, do not build them unasked.
+  - A worker tells its lead, and the lead tells the owner.
+
 - Decide open points yourself: take the most likely reading, go on, and name the choice in the report.
 - Look things up instead of asking.
 - Ask the owner only before: spending money, signing in, downloading or installing, deleting for good, publishing, or sending messages to people.

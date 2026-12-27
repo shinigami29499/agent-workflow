@@ -3,6 +3,7 @@
 Written by this worker only. The part above "Log" is rewritten after every step, so it says what is true now. One file for one task: the lead removes it when the work is joined, and the next task gets a new one.
 
 - **Task:** <in the owner's words>
+- **Held by:** <session id, or tool and name>, since <date, time>
 - **Status:** <working / waiting for ... / blocked by ... / ready>, since <date, time>
 - **Plan:**
   1. [x] <step done>

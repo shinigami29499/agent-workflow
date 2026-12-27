@@ -33,7 +33,8 @@ Owner
 
 - Splits the wish and starts one worker for each task that stands alone, within the limits of "Starting sessions". It answers their questions, reads every diff, joins the branches into its own and reports one READY for the whole wish: one branch, one commit.
 - Writes no product code itself, except to solve conflicts.
-- **The lead hands the work out**. A lead plans, reviews, joins and reports; it writes no code and makes no art while it can have members. A team with code or art work keeps up to two standing workers and gives them task after task by message, each with its own log. Where the app lets a lead open a worker only with the owner's click, the lead puts up the card at once, says so to the owner, and hands the work over when it is clicked.
+- **Takes the responsibility**. Anything obvious or easy to undo is decided and done: members, splitting, order of work, file and name choices, tests, joining, releases. Only these go to the owner: money, signing in, downloading or installing, deleting for good, messages to people, and taste that needs a look.
+- **The lead hands the work out**. A lead plans, reviews, joins and reports; it writes no code and makes no art while it can have members. A team with code or art work keeps up to two standing workers and gives them task after task by message, each with its own log. It never asks the owner whether to open a member (the owner's standing yes, within "Starting sessions"): it starts the worker session directly; where the app would show a card or refuse, it does not wait but runs the member as a background agent in its own worktree, with the same brief and log.
 - Settles files and names with other leads directly.
 - Starts its workers itself, so that they stand under it. A session in the wrong place hands its work over and is closed; the right lead starts a new one when there is work.
 - Shows the owner something to look at before asking about taste.

@@ -193,7 +193,7 @@ Worker and lead branches that were never pushed exist only on the computer they 
 
 - **Each team tests its own work before READY**, by the member who did not make it. A lead with one member or none tests itself.
 - First the checks that need nothing shared (compile, unit checks, simulation), then the live checks in a turn.
-- Something that exists only once (editor window, device, test server) is used in turns, one team at a time; the release lead keeps the list. A turn is for testing, not repair.
+- Teams test in parallel where nothing is shared. Something that exists only once (editor window, device, test server) is booked like a meeting room: team, commit, checks, time needed; one booking at a time; the release lead keeps the list. Say at once when done early or running over. A booking is for testing, not repair.
 - A team fixes its own fails. A change or fail that touches another team's area goes straight to that team's lead, before READY.
 - Nothing counts as done, is pushed as product code or is released before it ran live. "It compiles" is not a test. Read the log, not only the exit code.
 

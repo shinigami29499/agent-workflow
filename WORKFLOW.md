@@ -103,15 +103,19 @@ No rule here names a model: models change. Every tool (Claude Code, Codex, Copil
 
 ### Who gets what
 
-| Work | Tier | Effort |
+**The account's plan decides the column.** Find the plan at the start (Claude Code: the usage tool; other tools: the account page) and write it into `STATE.md`, "Models now". A Team Standard seat counts as Pro, a Team Premium seat as Max. A change of plan changes the running sessions too, not only new ones.
+
+| Work | Pro, Team Standard | Max (5x or 20x), Team Premium |
 | --- | --- | --- |
-| Main session: dividing the work, notes | Middle | medium |
-| Lead of the area where mistakes cost most | Strong | high |
-| Other leads | Middle | medium, high for hard work |
-| Release lead | Middle | medium |
-| Worker: texts, renames, searches, a small fix with a clear check | Light, or Middle | low |
-| Worker: a usual task | Middle | medium |
-| Worker: hard code | Middle | high |
+| Main session: dividing the work, notes | Middle, medium | Middle, high |
+| Lead of the area where mistakes cost most | Middle, high | Strong, high |
+| Other leads | Middle, medium | Middle, high |
+| Release lead | Middle, medium | Middle, high |
+| Worker: texts, renames, searches, a small fix with a clear check | Light or Middle, low | Light or Middle, low |
+| Worker: a usual task | Middle, medium | Middle, medium |
+| Worker: hard code | Middle, high | Middle, high |
+
+On Pro, Strong is only for one job that a lead failed twice, then it goes back.
 
 The owner chooses the main session's model. The owner's own limits for the project come before this table.
 
@@ -175,6 +179,11 @@ Taking over a task: before the first change, write `Held by: <your session id, o
 - A lead's team note lists every open task of the team: holder, branch, log, status. The main session keeps the leads and their tasks in [STATE.md](STATE.md).
 - A level above that pauses, moves or stops a task writes it into the log or note and tells the holder.
 
+## Keeping these rules in step
+
+- A rule about how sessions work that changes in a project is brought back to the general repository of these rules in the same turn, without anything of the project, and pushed (it stays private).
+- The project's `STATE.md` says up to which commit they are in step. On picking up, check `git log <that commit>..main` for the rule files and carry over what is general before other work.
+
 ## Picking up after a stop
 
 One request such as "continue" is enough. Ask the owner nothing that can be read here.
@@ -192,6 +201,7 @@ Worker and lead branches that were never pushed exist only on the computer they 
 ## Testing
 
 - **Each team tests its own work before READY**, by the member who did not make it. A lead with one member or none tests itself.
+- Test only what the change can touch: the main change and whatever uses the changed code. The whole set runs only when shared core code changed. Notes need no test.
 - First the checks that need nothing shared (compile, unit checks, simulation), then the live checks in a turn.
 - Teams test in parallel where nothing is shared. Something that exists only once (editor window, device, test server) is booked like a meeting room: team, commit, checks, time needed; one booking at a time; the release lead keeps the list. Say at once when done early or running over. A booking is for testing, not repair.
 - A team fixes its own fails. A change or fail that touches another team's area goes straight to that team's lead, before READY.
@@ -204,7 +214,7 @@ This is the release lead's work. It checks only that the teams' work runs togeth
 After a stop it begins by building `main`, starting it and running the main check, unless `main` has not changed since the last check that ran to its end.
 
 1. Merge the tested work into the main folder, without pushing.
-2. Build and run every check on exactly that state.
+2. Build, start, and run the checks of the areas that changed on exactly that state; the whole set only when shared core code changed.
 3. Failed: send the exact lines to the lead.
 4. Passed: commit, push `main`, bring the notes up to date, release if the project does.
 5. One small delivery at a time. Look at every lead's last report now and then; messages can get lost.

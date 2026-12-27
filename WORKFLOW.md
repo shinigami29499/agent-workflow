@@ -8,24 +8,25 @@ The project's `CLAUDE.md` wins over this file. "Owner" is the person the work is
 Owner
   Main session          only divides the work and tells the owner
     Team lead           one for each area; splits, reviews, joins, reports
-      Worker            one task, own branch, closed when done
-    Test lead           merges, tests live, pushes
+      Worker            one task or tests a teammate's work
+    Release lead        joins tested work, checks it runs together, pushes, ships
 ```
 
 ### Main session
 
 - Takes the owner's wishes and gives each one to the lead whose area it is. Several wishes in one message are several tasks; none is dropped.
 - A wish that fits no team gets a new team under the main session, within "Starting sessions", and the owner is told in one line.
-- Passes on what comes back: READY to the test lead, a failure to the area's lead, a pass to whoever releases.
+- Passes on what comes back: a team's tested READY to the release lead, a failed final check to the area's lead.
 - Keeps `STATE.md` and the rules, commits them (notes only) and answers the owner from them.
 - Does no other work: no product code, merge, test or release, however small.
 - Says who is in charge when a wish touches two teams.
 
-### Test lead
+### Release lead
 
-- Is the only one that merges product code into `main`, pushes it, and uses anything that exists only once, such as an editor window, a device or a test server.
-- Takes READY work one branch after another, tests it live, and ships it only when it passes. Solves merge conflicts.
-- Sends a failed test to the area's lead with the exact lines, and reports pass or fail to the main session.
+- Is the only one that merges product code into `main` and pushes it.
+- Takes READY work that its team has tested, checks that it all runs together, and ships it when it passes. Solves merge conflicts.
+- Sends a fail to the area's lead with the exact lines, and reports pass or fail to the main session.
+- Keeps the list of turns for anything that exists only once, such as an editor window, a device or a test server.
 - Writes no product code and starts no workers.
 
 ### Team lead
@@ -55,7 +56,7 @@ Claude Code, Codex, Copilot and any other tool work by these files and no others
 
 These limits come before every other rule about sessions.
 
-1. **Picking up starts at most one session.** "continue" or a new account means: read the notes, then give the first open step to its lead (untested work: the test lead).
+1. **Picking up starts at most one session.** "continue" or a new account means: read the notes, then give the first open step to its lead (work not tested: its team's lead; tested but not shipped: the release lead).
 2. **Start one only when the next step needs it:** product code or art that no open session can do. One at a time. The next one only when the next step needs it too.
 3. **Look first.** A session that is open, or archived and fit to reopen, gets the job by message. There is never a second lead for one area.
 4. **Always under the one who starts it.** The main session is the only top-level session: leads stand under it, workers under their lead. A tool that cannot do that starts none and does the roles itself, one after another.
@@ -79,7 +80,7 @@ These limits come before every other rule about sessions.
 ## Files and branches
 
 - No two sessions change the same file. If two tasks need it, they go one after the other.
-- Shared settings, generated files and product notes belong to the test lead; `STATE.md` and these rules to the main session. Others send the text for the notes with READY.
+- Shared settings, generated files and product notes belong to the release lead; `STATE.md` and these rules to the main session. Others send the text for the notes with READY.
 - Changes nobody recognises stay where they are and out of commits. Name them in `STATE.md`.
 - Never commit secrets, or material that may not be passed on.
 
@@ -106,7 +107,7 @@ No rule here names a model: models change. Every tool (Claude Code, Codex, Copil
 | Main session: dividing the work, notes | Middle | medium |
 | Lead of the area where mistakes cost most | Strong | high |
 | Other leads | Middle | medium, high for hard work |
-| Test lead | Middle | high |
+| Release lead | Middle | medium |
 | Worker: texts, renames, searches, a small fix with a clear check | Light, or Middle | low |
 | Worker: a usual task | Middle | medium |
 | Worker: hard code | Middle | high |
@@ -182,24 +183,26 @@ One request such as "continue" is enough. Ask the owner nothing that can be read
 3. Read the note of each open branch: `git show <branch>:notes/<team>.md`, or the file in its folder, which may be newer. Then the logs of its open workers: `notes/work/<task>.md` on their branches.
 4. Look at the session list. Leads that are there and answer go on. Do not start all the missing leads: start one only when the next step needs it ("Starting sessions"), with its note and branch in the brief. Commit uncommitted work in its old folder as `WIP` first; never throw it away.
 5. Make sure no old session still works on the same files.
-6. Work that was not tested live goes to the test lead first.
+6. Work that was not tested live goes to its own team's tester first.
 7. Write the new sessions into `STATE.md` and tell the owner in a few lines where things stand.
 
 Worker and lead branches that were never pushed exist only on the computer they were made on.
 
-## Build and test live
+## Testing
 
-- After a stop, the test lead begins by building `main`, starting it and running the main check. If `main` has not changed since the last check that ran to its end, build and start are enough.
-- READY work is built and tested in the running product at once, one branch after the other. It does not wait for other teams.
-- Nothing counts as done, is pushed as product code or is released before it ran live. "It compiles" is not a test.
-- Read the log, not only the exit code. After a check that hung, restart before trusting the next one.
-- After the test, leave the product running for the owner.
+- **Each team tests its own work before READY**, by the member who did not make it. A lead with one member or none tests itself.
+- First the checks that need nothing shared (compile, unit checks, simulation), then the live checks in a turn.
+- Something that exists only once (editor window, device, test server) is used in turns, one team at a time; the release lead keeps the list. A turn is for testing, not repair.
+- A team fixes its own fails. A change or fail that touches another team's area goes straight to that team's lead, before READY.
+- Nothing counts as done, is pushed as product code or is released before it ran live. "It compiles" is not a test. Read the log, not only the exit code.
 
 ## Taking over and shipping
 
-This is the test lead's work.
+This is the release lead's work. It checks only that the teams' work runs together; work without its team's test result goes back.
 
-1. Read the diff and merge it into the main folder, without pushing.
+After a stop it begins by building `main`, starting it and running the main check, unless `main` has not changed since the last check that ran to its end.
+
+1. Merge the tested work into the main folder, without pushing.
 2. Build and run every check on exactly that state.
 3. Failed: send the exact lines to the lead.
 4. Passed: commit, push `main`, bring the notes up to date, release if the project does.

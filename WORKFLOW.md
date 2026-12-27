@@ -210,7 +210,7 @@ No separate tester session: in each team the member who did not make a thing tes
 6. Pass: own checks pass, no exception, no new failure against the last pushed build.
 7. Fail: fix in the team, then run again only what failed and what the fix touches.
 8. READY to the release lead: commit, checks run with results, what was not tested.
-9. The release lead runs one check for the whole batch, the areas in it only; everything when shared core code changed. A fail goes to its team; a branch that keeps the batch failing comes out and the rest ships.
+9. The release lead does not test features again, only that different work runs together: build, start, and checks where two branches meet in the same code; everything when shared core changed. A single tested branch that already holds the latest main needs no second run. A fail goes to its team; a branch that keeps the batch failing comes out and the rest ships.
 
 Nothing counts as done, is pushed as product code or is released before it ran live. "It compiles" is not a test.
 

@@ -208,7 +208,7 @@ No separate tester session: in each team the member who did not make a thing tes
 4. Join a queue for what exists only once (editor window, device, test server), only when ready to run: team, commit with `main` merged in, checks. A queue, not time slots: the release lead calls the first as soon as it is free; the one using it says done, and the next is called at once. Not ready or no answer when called: the next goes.
    Teams in the queue that need the same check are combined: ready commits joined, each check once, each team reads its own results; a combined pass also counts as the check that the work runs together. A fail with no clear owner: run them one by one.
 5. In the turn: start, then the picked checks. Read the log, not only the exit code. No repair work.
-6. Pass: own checks pass, no exception, no new failure against the last pushed build.
+6. Pass: the product works and has no obvious bug. A broken product (does not start, crash, hang, dead end) or an obvious bug (any user sees it) stops the release and goes back to its team. A minor bug does not: ship, then send it back. Unsure: treat it as obvious. Keep the open minor bugs listed.
 7. Fail: fix in the team, then run again only what failed and what the fix touches.
 8. READY to the release lead: commit, checks run with results, what was not tested.
 9. The release lead does not test features again, only that different work runs together: build, start, and checks where two branches meet in the same code; everything when shared core changed. A single tested branch that already holds the latest main needs no second run. A fail goes to its team; a branch that keeps the batch failing comes out and the rest ships.

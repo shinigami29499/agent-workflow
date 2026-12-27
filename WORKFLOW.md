@@ -205,8 +205,8 @@ No separate tester session: in each team the member who did not make a thing tes
 1. Name what is touched: the main change and what else uses the changed code (a local code-graph tool that lists callers helps; its answer is no proof). Run nothing else. Notes need no test.
 2. Test first with what needs nothing shared (compile, unit checks, simulation), all teams at once.
 3. Another team's area touched: ask that team's lead now, not after a fail.
-4. Book what exists only once (editor window, device, test server) with the release lead: team, commit with `main` merged in, checks, minutes. One booking at a time; say at once when done early or late.
-5. In the booking: start, then the picked checks. Read the log, not only the exit code. No repair work.
+4. Join a queue for what exists only once (editor window, device, test server), only when ready to run: team, commit with `main` merged in, checks. A queue, not time slots: the release lead calls the first as soon as it is free; the one using it says done, and the next is called at once. Not ready or no answer when called: the next goes.
+5. In the turn: start, then the picked checks. Read the log, not only the exit code. No repair work.
 6. Pass: own checks pass, no exception, no new failure against the last pushed build.
 7. Fail: fix in the team, then run again only what failed and what the fix touches.
 8. READY to the release lead: commit, checks run with results, what was not tested.

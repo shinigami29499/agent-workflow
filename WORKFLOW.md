@@ -42,6 +42,14 @@ Owner
 - Never merges into `main` and never pushes.
 - Reads its own diff again before READY, and says plainly what was not tested.
 
+## One process for every tool
+
+Claude Code, Codex, Copilot and any other tool work by these files and no others.
+
+- A tool's own instruction file (`AGENTS.md`, `.github/copilot-instructions.md` and the like) only points here. It is written only when the tool does not read what is already there, and holds no rule of its own.
+- A rule that a tool or the owner brings goes into this file or `CLAUDE.md`, never into a file only one tool reads, and never only into a private memory.
+- Where a rule names a tool's feature that another tool lacks, that role is done by hand, with the same notes, tests and limits.
+
 ## Starting sessions
 
 These limits come before every other rule about sessions.

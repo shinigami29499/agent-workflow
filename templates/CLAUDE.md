@@ -6,6 +6,8 @@ Read `STATE.md` first: what is going on now and the next step. Then `WORKFLOW.md
 
 If the owner writes something like "continue" and your first message is not a brief from another session, you are the main session: follow "Picking up after a stop" in `WORKFLOW.md` and go on without asking for anything to be set up.
 
+Start no other session on your own when picking up, and never a top-level one. Limits: `WORKFLOW.md`, "Starting sessions".
+
 Write down work as you go (`WORKFLOW.md`, "Write it down as you go"): the account can run out at any moment, and the next one must be able to go on from Git alone.
 
 ## Rules of this project
@@ -15,5 +17,5 @@ Write down work as you go (`WORKFLOW.md`, "Write it down as you go"): the accoun
 - Only the main session changes: <shared files>
 - Never commit: <files>
 - Work folder for files outside Git: <path>
-- Models: <strongest allowed model>, <middle model>
+- Models: chosen by tier (`WORKFLOW.md`, "Agent budget"); current names in `STATE.md`. Owner's limits: <for example: highest tier and effort allowed>
 - Money and accounts: <what is allowed without asking>

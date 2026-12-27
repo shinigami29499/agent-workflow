@@ -21,7 +21,7 @@ Owner
 
 ### Team lead
 
-- Splits the wish and starts one worker for each task that stands alone. It answers their questions, reads every diff, joins the branches into its own and reports one READY for the whole wish: one branch, one commit.
+- Splits the wish and starts one worker for each task that stands alone, within the limits of "Starting sessions". It answers their questions, reads every diff, joins the branches into its own and reports one READY for the whole wish: one branch, one commit.
 - Writes no product code itself, except to solve conflicts.
 - Settles files and names with other leads directly.
 - Starts its workers itself, so that they stand under it. A session in the wrong place hands its work over and is closed; the right lead starts a new one when there is work.
@@ -32,6 +32,18 @@ Owner
 - One task, own worktree, own branch. It changes only the files its brief names.
 - Never merges into `main` and never pushes.
 - Reads its own diff again before READY, and says plainly what was not tested.
+
+## Starting sessions
+
+These limits come before every other rule about sessions.
+
+1. **Picking up starts no session.** "continue" or a new account means: read the notes, then do what the main session does itself (merge, test, notes, answers).
+2. **Start one only when the next step needs it:** product code or art that no open session can do. One at a time. The next one only when the next step needs it too.
+3. **Look first.** A session that is open, or archived and fit to reopen, gets the job by message. There is never a second lead for one area.
+4. **Always under the one who starts it.** The main session is the only top-level session: leads stand under it, workers under their lead. A tool that cannot do that starts none and does the roles itself, one after another.
+5. **Never more than:** one lead for each area, two workers in a team, and six sessions open besides the main one, leads and workers together. More needs the owner's yes.
+6. **Say it** in one line before starting: which session, for what.
+7. **Close what is finished** ("Closing a session") at once after its work is joined, and look through the list again when picking up and before starting another.
 
 ## Deciding
 
@@ -47,17 +59,51 @@ Owner
 - Changes nobody recognises stay where they are and out of commits. Name them in `STATE.md`.
 - Never commit secrets, or material that may not be passed on.
 
-## Agent budget
+## Agent budget: model and effort
 
-| Who | Model | Effort |
+No rule here names a model: models change. Every tool (Claude Code, Codex, Copilot or another) maps its own models to three tiers.
+
+### The three tiers
+
+| Tier | What it is in the tool | For |
 | --- | --- | --- |
-| Lead of the area where mistakes cost most | strongest allowed model | high |
-| Other leads | middle model | medium, or high for hard work |
-| Workers | middle model | low for texts and small fixes, medium as a rule, high for hard code |
+| Strong | its most capable model for coding | hard judgement, costly mistakes |
+| Middle | its balanced everyday model | the default for almost everything |
+| Light | its cheap, fast model | mechanical work that a check can verify |
 
-- Only the main session gives a stronger model. A lead that fails twice at the same problem gets it for that job and goes back afterwards. Workers never get it.
-- The owner chooses the main session's model.
+- Find the tiers in the tool's own model list, with its descriptions and prices, never from memory. Within a tier take the newest model.
+- A model that costs several times as much as Strong is used only with the owner's yes.
+- The main session writes into `STATE.md`, under "Models now", which model of each tool stands for each tier, and the date. It checks this when it takes over and when the list changes. A session already at work finishes its task on its own model.
+
+### Who gets what
+
+| Work | Tier | Effort |
+| --- | --- | --- |
+| Main session: splitting wishes, merging, testing, notes | Middle | medium or high |
+| Lead of the area where mistakes cost most | Strong | high |
+| Other leads | Middle | medium, high for hard work |
+| Worker: texts, renames, searches, a small fix with a clear check | Light, or Middle | low |
+| Worker: a usual task | Middle | medium |
+| Worker: hard code | Middle | high |
+
+The owner chooses the main session's model. The owner's own limits for the project come before this table.
+
+### Choosing for a new task
+
+1. Ask four things. What does a mistake cost? Would a check catch it? How unclear is the task? How much must be held in mind at once? A bad answer moves the task up, four good ones move it down.
+2. If the answers are shallow, raise the effort one step before raising the tier. If facts are missing, neither helps: give the session the files and notes.
+3. Two failed attempts at the same problem: one tier up for that job, then back. Only the main session gives the Strong tier, and workers never get it.
+4. Nothing above high effort, and no mode that starts its own helpers, without the owner's yes.
+
+### Spending less without doing less
+
+- A long history costs more with every turn. When the notes are true, a fresh session is cheaper than a long one.
+- Keep a session on one model for its whole task.
 - At most two workers of a team at work at once, and a worker only when there is work. A job of a few minutes goes to a session that is already open.
+- A tool that cannot choose a model for each session, or cannot start sessions, does the roles itself one after another on the Middle tier, with the same notes and tests.
+
+### Limits
+
 - One heavy job on a computer at a time, and none beside a live test. Stop only programs you started.
 - A usage limit is no reason to wait or to do less. It can stop everything at any moment, so the notes must always be true.
 
@@ -81,10 +127,10 @@ A session can stop at any moment, and another account cannot read its chat. Ever
 
 While a task is open, everything the worker has made and knows lies where another account can take it over:
 
-- **Log:** `notes/work/<task>.md` on the worker's branch. It is made and committed before the first change. After every step it gets one line: time, what was done, commit, result, next step. It also has what is half done right now, and in which file.
+- **Log:** `notes/work/<task>.md` on the worker's branch. It is made and committed before the first change. Its top says Task, Status, Plan, Result and Next step (layout: `templates/notes/work/task.md`), and is rewritten at every step, so another account, or another tool, reads where things stand in a few lines. After every step it also gets one line: time, what was done, commit, result, next step. It also has what is half done right now, and in which file.
 - **Work:** every step is committed on the worker's branch, unfinished ones as `WIP`. Files Git does not take (large pictures, films, models, results) are copied to a folder `<work folder>/<task>/` outside Git that every account on the computer can read, with the path in the log.
 - **Lead:** starts no worker without the name of its log in the brief, and lists each open worker with branch and log in its own note. It does not accept READY when the log is missing or old.
-- **Done:** when the lead has joined the work, the log and the temporary copy are removed. What stays true goes into the team's note first, and files that are still needed get a lasting place. Nobody removes the copy of a task that is still open, or files they did not make.
+- **Done:** when the lead has joined the work, the log and the temporary copy are removed, so old logs do not pile up; a new task gets a new log. What stays true goes into the team's note first, and files that are still needed get a lasting place. Nobody removes the copy of a task that is still open, or files they did not make.
 
 ## Picking up after a stop
 
@@ -93,7 +139,7 @@ One request such as "continue" is enough. Ask the owner nothing that can be read
 1. Read `STATE.md`, then this file. You are the main session, unless your first message is a brief from another session.
 2. Compare it with what is there: `git status --short`, `git worktree list`, `git log --oneline -5 main`, and for each open branch `git log --oneline main..<branch>`. Git wins over the note.
 3. Read the note of each open branch: `git show <branch>:notes/<team>.md`, or the file in its folder, which may be newer. Then the logs of its open workers: `notes/work/<task>.md` on their branches.
-4. Look at the session list. Leads that are there and answer go on. For each missing lead with open work, start a new one with its note and branch in the brief. Commit uncommitted work in its old folder as `WIP` first; never throw it away.
+4. Look at the session list. Leads that are there and answer go on. Do not start all the missing leads: start one only when the next step needs it ("Starting sessions"), with its note and branch in the brief. Commit uncommitted work in its old folder as `WIP` first; never throw it away.
 5. Make sure no old session still works on the same files.
 6. Build and test live.
 7. Write the new sessions and the test result into `STATE.md`, go on with the first open step, and tell the owner in a few lines where things stand.

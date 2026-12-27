@@ -11,6 +11,14 @@ Written by the main session only, kept true all the time. Last change: <date, ti
 - `main`: <version, commit>. Last live test: <commit, result>.
 - Not tested live: <what>
 
+## Models now
+
+Tiers: `WORKFLOW.md`, "Agent budget". Checked: <date>.
+
+| Tool | Strong | Middle | Light |
+| --- | --- | --- | --- |
+| <tool> | <model> | <model> | <model> |
+
 ## Teams
 
 | Team | Session | Branch and folder | State |

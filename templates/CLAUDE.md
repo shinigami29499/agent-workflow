@@ -14,5 +14,6 @@ Write down work as you go (`WORKFLOW.md`, "Write it down as you go"): the accoun
 - Live test: <commands to build, start and check; how a finished run looks>
 - Only the main session changes: <shared files>
 - Never commit: <files>
+- Work folder for files outside Git: <path>
 - Models: <strongest allowed model>, <middle model>
 - Money and accounts: <what is allowed without asking>

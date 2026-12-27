@@ -11,6 +11,7 @@ The first line says what the message is about.
 - **Order of the work:** <if it matters>
 - **Known traps:** <text>
 - **How to check:** <commands, numbers to compare>
+- **Your log:** `notes/work/<task>.md`, made before the first change
 - **Report to:** <session>
 
 Decide open points yourself and name them in READY. Keep your note up to date and commit small steps.

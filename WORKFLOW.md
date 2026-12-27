@@ -77,13 +77,22 @@ A session can stop at any moment, and another account cannot read its chat. Ever
 - No fact lives only in a chat, a temporary folder or a private memory.
 - Never write keys, passwords or secret addresses into a note. Name the place where they lie.
 
+### Every worker keeps a temporary work copy
+
+While a task is open, everything the worker has made and knows lies where another account can take it over:
+
+- **Log:** `notes/work/<task>.md` on the worker's branch. It is made and committed before the first change. After every step it gets one line: time, what was done, commit, result, next step. It also has what is half done right now, and in which file.
+- **Work:** every step is committed on the worker's branch, unfinished ones as `WIP`. Files Git does not take (large pictures, films, models, results) are copied to a folder `<work folder>/<task>/` outside Git that every account on the computer can read, with the path in the log.
+- **Lead:** starts no worker without the name of its log in the brief, and lists each open worker with branch and log in its own note. It does not accept READY when the log is missing or old.
+- **Done:** when the lead has joined the work, the log and the temporary copy are removed. What stays true goes into the team's note first, and files that are still needed get a lasting place. Nobody removes the copy of a task that is still open, or files they did not make.
+
 ## Picking up after a stop
 
 One request such as "continue" is enough. Ask the owner nothing that can be read here.
 
 1. Read `STATE.md`, then this file. You are the main session, unless your first message is a brief from another session.
 2. Compare it with what is there: `git status --short`, `git worktree list`, `git log --oneline -5 main`, and for each open branch `git log --oneline main..<branch>`. Git wins over the note.
-3. Read the note of each open branch: `git show <branch>:notes/<team>.md`, or the file in its folder, which may be newer.
+3. Read the note of each open branch: `git show <branch>:notes/<team>.md`, or the file in its folder, which may be newer. Then the logs of its open workers: `notes/work/<task>.md` on their branches.
 4. Look at the session list. Leads that are there and answer go on. For each missing lead with open work, start a new one with its note and branch in the brief. Commit uncommitted work in its old folder as `WIP` first; never throw it away.
 5. Make sure no old session still works on the same files.
 6. Build and test live.

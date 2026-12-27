@@ -200,12 +200,19 @@ Worker and lead branches that were never pushed exist only on the computer they 
 
 ## Testing
 
-- **Each team tests its own work before READY**, by the member who did not make it. A lead with one member or none tests itself.
-- Test only what the change can touch: the main change and whatever uses the changed code. A local code-graph tool that lists callers helps to find that; its answer is a help, not proof. The whole set runs only when shared core code changed. Notes need no test.
-- First the checks that need nothing shared (compile, unit checks, simulation), then the live checks in a turn.
-- Teams test in parallel where nothing is shared. Something that exists only once (editor window, device, test server) is booked like a meeting room: team, commit, checks, time needed; one booking at a time; the release lead keeps the list. Say at once when done early or running over. A booking is for testing, not repair.
-- A team fixes its own fails. A change or fail that touches another team's area goes straight to that team's lead, before READY.
-- Nothing counts as done, is pushed as product code or is released before it ran live. "It compiles" is not a test. Read the log, not only the exit code.
+No separate tester session: in each team the member who did not make a thing tests it; a lead with one member or none tests itself.
+
+1. Name what is touched: the main change and what else uses the changed code (a local code-graph tool that lists callers helps; its answer is no proof). Run nothing else. Notes need no test.
+2. Test first with what needs nothing shared (compile, unit checks, simulation), all teams at once.
+3. Another team's area touched: ask that team's lead now, not after a fail.
+4. Book what exists only once (editor window, device, test server) with the release lead: team, commit with `main` merged in, checks, minutes. One booking at a time; say at once when done early or late.
+5. In the booking: start, then the picked checks. Read the log, not only the exit code. No repair work.
+6. Pass: own checks pass, no exception, no new failure against the last pushed build.
+7. Fail: fix in the team, then run again only what failed and what the fix touches.
+8. READY to the release lead: commit, checks run with results, what was not tested.
+9. The release lead runs one check for the whole batch, the areas in it only; everything when shared core code changed. A fail goes to its team; a branch that keeps the batch failing comes out and the rest ships.
+
+Nothing counts as done, is pushed as product code or is released before it ran live. "It compiles" is not a test.
 
 ## Taking over and shipping
 

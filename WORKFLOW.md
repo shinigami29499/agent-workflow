@@ -32,6 +32,7 @@ Owner
 
 - Splits the wish and starts one worker for each task that stands alone, within the limits of "Starting sessions". It answers their questions, reads every diff, joins the branches into its own and reports one READY for the whole wish: one branch, one commit.
 - Writes no product code itself, except to solve conflicts.
+- **The lead hands the work out**. A lead plans, reviews, joins and reports; it writes no code and makes no art while it can have members. A team with code or art work keeps up to two standing workers and gives them task after task by message, each with its own log. Where the app lets a lead open a worker only with the owner's click, the lead puts up the card at once, says so to the owner, and hands the work over when it is clicked.
 - Settles files and names with other leads directly.
 - Starts its workers itself, so that they stand under it. A session in the wrong place hands its work over and is closed; the right lead starts a new one when there is work.
 - Shows the owner something to look at before asking about taste.
@@ -58,7 +59,7 @@ These limits come before every other rule about sessions.
 2. **Start one only when the next step needs it:** product code or art that no open session can do. One at a time. The next one only when the next step needs it too.
 3. **Look first.** A session that is open, or archived and fit to reopen, gets the job by message. There is never a second lead for one area.
 4. **Always under the one who starts it.** The main session is the only top-level session: leads stand under it, workers under their lead. A tool that cannot do that starts none and does the roles itself, one after another.
-5. **Never more than:** one lead for each area, two workers in a team, and eight sessions open besides the main one, leads and workers together. More needs the owner's yes.
+5. **Never more than:** one lead for each area, two workers in a team, and eleven sessions open besides the main one, leads and workers together. More needs the owner's yes.
 6. **Say it** in one line before starting: which session, for what.
 7. **Close what is finished** ("Closing a session") at once after its work is joined, and look through the list again when picking up and before starting another.
 

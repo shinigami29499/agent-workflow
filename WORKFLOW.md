@@ -201,7 +201,7 @@ Worker and lead branches that were never pushed exist only on the computer they 
 ## Testing
 
 - **Each team tests its own work before READY**, by the member who did not make it. A lead with one member or none tests itself.
-- Test only what the change can touch: the main change and whatever uses the changed code. The whole set runs only when shared core code changed. Notes need no test.
+- Test only what the change can touch: the main change and whatever uses the changed code. A local code-graph tool that lists callers helps to find that; its answer is a help, not proof. The whole set runs only when shared core code changed. Notes need no test.
 - First the checks that need nothing shared (compile, unit checks, simulation), then the live checks in a turn.
 - Teams test in parallel where nothing is shared. Something that exists only once (editor window, device, test server) is booked like a meeting room: team, commit, checks, time needed; one booking at a time; the release lead keeps the list. Say at once when done early or running over. A booking is for testing, not repair.
 - A team fixes its own fails. A change or fail that touches another team's area goes straight to that team's lead, before READY.

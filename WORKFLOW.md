@@ -181,6 +181,7 @@ This is the test lead's work.
 3. Failed: send the exact lines to the lead.
 4. Passed: commit, push `main`, bring the notes up to date, release if the project does.
 5. One small delivery at a time. Look at every lead's last report now and then; messages can get lost.
+6. Where the owner has given a standing yes for releases, every completed feature that passed goes out without asking; only features that finish together share a release. Afterwards say which version is out and what is in it.
 
 ## Closing a session
 

@@ -6,6 +6,12 @@ Written by the main session only, kept true all the time. Last change: <date, ti
 
 1. <a step someone else could do at once>
 
+## Permissions and limits
+
+- **Standing yes:** commit <yes / no>, push <yes / no>, archive <yes / no>, releases <yes / no>, given <date>
+- **Limits set by the owner:** <workers at once, leads, model, effort, or none>
+- **Rules in step with the general repository:** <version of its CHANGELOG.md>
+
 ## Product
 
 - `main`: <version, commit>. Last live test: <commit, result>.

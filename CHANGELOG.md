@@ -1,8 +1,29 @@
-# Patch notes of these rules
+# Change log of these rules
 
-Newest first. What the rules said before the first entry is in Git history.
+Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
-## 2026-12-28
+### 2.0 · 2026-12-28 · Short prompts, contractor, parallel work, sizing by plan, change logs
+
+A major number, because rules are reversed: the main session now does small work, the two-worker limit is gone, and near the usage limit no new work starts.
+
+- **Before:** the main session did no work however small; at most two workers and one session started at a time; a usage limit was no reason to do less; model and effort depended on the plan, the number of sessions did not; a project had no way to show others what changed; no guide for people.
+- **After:**
+  - Short prompts: the owner types the task, the session picks the role. Order of authority written down.
+  - Small work stays in the main session. A separate task that arrives while it is busy goes to a contractor.
+  - Shared skeleton first, then units that share no file in parallel, then the lead integrates.
+  - Number of workers and running leads follows plan and usage: 1 and 3 workers on 20 and 100, up to 8 on 200; at most 3 running leads on 20 and 100.
+  - Never invent a business rule. Second check for costly work. A design is reviewed by a non-writer before approval.
+  - Variants: a project that forbids committing unasked, several people on one repository, delivery by merge request.
+  - Every output has one place. Confirmed decisions are recorded with their source.
+  - Archiving a session needs a yes or a standing yes.
+  - Ground rules for change logs, a log reader and a sync hook. Optional single owner of the rules with a guard hook. Scripts run on Windows, macOS and Linux and say what they are for.
+  - New `GUIDE.md`: what to type and what to expect.
+- **Why:** carried back from use in a project.
+- **Read:** `WORKFLOW.md` "Short prompts", "Starting sessions", "Change logs". People: `GUIDE.md`.
+- **On the next request:** in a project set up before this entry, offer to copy the new `templates/` files.
+- **Ask first:** copying them.
+
+### 1.0 · 2026-12-28 · Three levels
 
 **Three levels**
 - Before: the main session, leads that wrote no code, and workers as long-lived sessions of their own.

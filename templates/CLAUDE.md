@@ -15,6 +15,9 @@ Write down work as you go (`WORKFLOW.md`, "Write it down as you go"): the accoun
 - Teams and their areas: <team: area and folders>
 - Live test: <commands to build, start and check; how a finished run looks>
 - Only the main session changes: <shared files>
+- Where output goes: <kind of output: folder, who writes it>
+- Committing: <automatic as in `WORKFLOW.md`, or ask once per branch>
+- Delivery: <release lead pushes `main`, or merge request that a person merges>
 - Never commit: <files>
 - Work folder for files outside Git: <path>
 - Models: chosen by tier (`WORKFLOW.md`, "Agent budget"); current names in `STATE.md`. Owner's limits: <for example: highest tier and effort allowed>

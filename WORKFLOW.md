@@ -65,6 +65,20 @@ These limits come before every other rule about sessions.
 6. **Say it** in one line before starting: which session, for what.
 7. **Close what is finished** ("Closing a session") at once after its work is joined, and look through the list again when picking up and before starting another.
 
+### In Orca
+
+Orca can show the hierarchy. A session's place in the list comes from its workspace, so every lead and worker gets one made by Orca, under the one who starts it:
+
+```
+"$ORCA_CLI_COMMAND" worktree create --name "<name>" --parent-worktree active --branch <branch> --base-branch <branch to start from> --agent claude --model <id> --effort <level> --prompt '<read the brief at this path>' --json
+```
+
+- Workspaces that Orca did not make (such as those under `.claude/worktrees/`) stay hidden in Orca's list. Do not start a lead or worker there.
+- Names: `<project> <team> lead`, `<project> <team> · <task>`. Branches: `claude/<team>-lead`, `claude/<task>`. Put a longer brief into a file and name its path.
+- Reports and questions go by Orca mail, never typed into another session: `orchestration send --to orca_session_id:<id> --type merge_ready|question|status --subject '...' --body-file <file>`. The mail wakes the receiver. READY is `merge_ready`.
+- Keep the card true: `worktree set --worktree active --comment '<status>'`.
+- Close: after the checks of "Closing a session", `worktree set --workspace-status completed`. `worktree rm` deletes the folder: only for a workspace you started, everything joined, nothing unsaved, never with `--force`.
+
 ## Deciding
 
 - **Judge every ask before doing it** (main session and every lead).

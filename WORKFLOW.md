@@ -95,7 +95,7 @@ Orca can show the hierarchy. A session's place in the list comes from its worksp
 - Names: `Orca · <project> <team> lead`. Every Orca session and workspace name starts with `Orca · `, so that nobody mistakes it for a session of another app: the chat is renamed right after the start with `chat rename --session orca_session_id:<id> --name 'Orca · ...'`. Branches: `claude/<team>-lead`, and `claude/<task>` for a worker. Put a longer brief into a file and name its path.
 - Reports and questions go by Orca mail, never typed into another session: `orchestration send --to orca_session_id:<id> --type merge_ready|question|status --subject '...' --body-file <file>`. A `status` wakes nobody: READY is `merge_ready`, BLOCKED and everything that needs an answer is `question`, work passed on is `handoff`.
 - Keep the card true: `worktree set --worktree active --comment '<status>'`.
-- Close: after the checks of "Closing a session", `worktree set --workspace-status completed`. `worktree rm` deletes the folder: only for a workspace you started, everything joined, nothing unsaved, never with `--force`.
+- Close: a finished worker session and a retired lead are taken off the list, so that nothing old is mistaken for live: `worktree rm --worktree path:<folder>` after the checks of "Closing a session". It deletes the folder and keeps the branch. Never with `--force` or `--delete-branch`, and only where the owner has said old sessions may be closed without asking.
 
 ## Deciding
 
@@ -214,7 +214,7 @@ Taking over a task: before the first change, write `Held by: <your session id, o
 
 ## Keeping these rules in step
 
-- A rule about how sessions work that changes in a project is brought back to the general repository of these rules in the same turn, without anything of the project, and pushed. That repository is public: read the diff for project names, paths, people and secrets before every push.
+- A rule about how sessions work that changes in a project is brought back to the general repository of these rules in the same turn, without anything of the project, with a patch note in its `CHANGELOG.md` (date, before and after, why), and pushed. If that repository is public, read the whole diff for project names, paths, people and secrets before every push.
 - The project's `STATE.md` says up to which commit they are in step. On picking up, check `git log <that commit>..main` for the rule files and carry over what is general before other work.
 
 ## Picking up after a stop
@@ -260,6 +260,7 @@ After a stop it begins by building `main`, starting it and running the main chec
 4. Passed: commit, push `main`, bring the notes up to date, release if the project does.
 5. One small delivery at a time. Look at every lead's last report now and then; messages can get lost.
 6. Where the owner has given a standing yes for releases, every completed feature that passed goes out without asking; only features that finish together share a release. Afterwards say which version is out and what is in it.
+7. **Every release carries patch notes.** Each team sends the text for its change with READY; the release lead gathers it, newest version first. Plain words about what the user will notice, grouped by kind, without code names or internal reasons. The notes go out with the release, where the user can read them, and the owner is told the same.
 
 ## Closing a session
 

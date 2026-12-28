@@ -16,6 +16,7 @@ From then on, one request such as "continue" is enough to start or resume work.
 | File | For |
 | --- | --- |
 | [WORKFLOW.md](WORKFLOW.md) | the rules |
+| [CHANGELOG.md](CHANGELOG.md) | patch notes of these rules |
 | [templates/CLAUDE.md](templates/CLAUDE.md) | entry point every session reads by itself |
 | [templates/AGENTS.md](templates/AGENTS.md) | the same for tools that read `AGENTS.md` |
 | [templates/STATE.md](templates/STATE.md) | what is going on now and the next step |

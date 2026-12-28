@@ -214,7 +214,7 @@ Taking over a task: before the first change, write `Held by: <your session id, o
 
 ## Keeping these rules in step
 
-- A rule about how sessions work that changes in a project is brought back to the general repository of these rules in the same turn, without anything of the project, and pushed (it stays private).
+- A rule about how sessions work that changes in a project is brought back to the general repository of these rules in the same turn, without anything of the project, and pushed. That repository is public: read the diff for project names, paths, people and secrets before every push.
 - The project's `STATE.md` says up to which commit they are in step. On picking up, check `git log <that commit>..main` for the rule files and carry over what is general before other work.
 
 ## Picking up after a stop

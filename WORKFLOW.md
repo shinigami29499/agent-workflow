@@ -6,9 +6,9 @@ The project's `CLAUDE.md` wins over this file. "Owner" is the person the work is
 
 ```
 Owner
-  Main session          only divides the work and tells the owner
-    Team lead           one for each area; splits, reviews, joins, reports
-      Worker            one task or tests a teammate's work
+  Main session          persistent; directs, divides the work, tells the owner
+    Team lead           persistent; one for each real area, as few as possible; does the hard work
+      Worker            temporary subagent; one task
     Release lead        joins tested work, checks it runs together, pushes, ships
 ```
 
@@ -19,6 +19,7 @@ Owner
 - Passes on what comes back: a team's tested READY to the release lead, a failed final check to the area's lead.
 - Keeps `STATE.md` and the rules, commits them (notes only) and answers the owner from them.
 - Does no other work: no product code, merge, test or release, however small.
+- Sets direction, priorities and the bounds of each team, settles what two teams disagree on, reviews what the leads report, and retires leads ("Leads: how long they live"). It does not manage workers.
 - Says who is in charge when a wish touches two teams.
 
 ### Release lead
@@ -31,19 +32,36 @@ Owner
 
 ### Team lead
 
-- Splits the wish and starts one worker for each task that stands alone, within the limits of "Starting sessions". It answers their questions, reads every diff, joins the branches into its own and reports one READY for the whole wish: one branch, one commit.
-- Writes no product code itself, except to solve conflicts.
+- Owns the quality of the team: splits the wish, checks every worker's result, joins the branches into its own and reports one READY for the whole wish: one branch, one commit.
+- **Writes the core and hard code itself**, and hands out only what is worth it: a task that stands alone, is clearly defined and repays the context, coordination and review it costs.
+- **A worker is a temporary subagent** of the lead, started for one task and gone after it, never a session of its own, in its own worktree. At most two at once. The lead does not ask the owner whether to start one.
+- **Each brief states** the goal, the context needed, the files the worker may change, the name of its log and what "done" means. No two workers write the same file.
 - **Takes the responsibility**. Anything obvious or easy to undo is decided and done: members, splitting, order of work, file and name choices, tests, joining, releases. Only these go to the owner: money, signing in, downloading or installing, deleting for good, messages to people, and taste that needs a look.
-- **The lead hands the work out**. A lead plans, reviews, joins and reports; it writes no code and makes no art while it can have members. A team with code or art work keeps up to two standing workers and gives them task after task by message, each with its own log. It never asks the owner whether to open a member (the owner's standing yes, within "Starting sessions"): it starts the worker session directly; where the app would show a card or refuse, it does not wait but runs the member as a background agent in its own worktree, with the same brief and log.
 - Settles files and names with other leads directly.
-- Starts its workers itself, so that they stand under it. A session in the wrong place hands its work over and is closed; the right lead starts a new one when there is work.
+- A lead that stands in the wrong place in the session list hands its work over and is retired.
 - Shows the owner something to look at before asking about taste.
 
 ### Worker
 
 - One task, own worktree, own branch. It changes only the files its brief names.
+- Returns the files it changed, the real test results and what blocks it. It does not speak to the owner and starts no agents.
 - Never merges into `main` and never pushes.
 - Reads its own diff again before READY, and says plainly what was not tested.
+
+Questions go up one level at a time: worker, lead, main session, owner.
+
+### Leads: how long they live
+
+- A lead is a long-lived child session, started once and resumed for later tasks. Reuse a fitting one before making a new one.
+- Do not ping, poll or ask an idle lead for its state.
+- The main session looks over the leads at each milestone (a release, or a lead's READY taken) and before starting a new one. It retires a lead when one holds:
+  - a. No task for one active working day (a day with agent work on the project) and none planned.
+  - b. Its area is finished or fits inside another lead's.
+  - c. Resuming costs more than starting fresh from a short handoff: at a milestone its history is over about 150k tokens (an estimate; change it when measured).
+- Never retire a lead with unfinished or unchecked work: finish it or give it to another first.
+- To retire: the lead writes a short handoff into its note (decisions, conventions, open points, key files), the reason is noted, the session is not used again, its history is not deleted.
+- For c, a fresh lead starts from the handoff. For a and b, a new lead is made only when real work needs one.
+- The main session may retire a lead without asking the owner, and says afterwards that it did.
 
 ## One process for every tool
 
@@ -60,21 +78,21 @@ These limits come before every other rule about sessions.
 1. **Picking up starts at most one session.** "continue" or a new account means: read the notes, then give the first open step to its lead (work not tested: its team's lead; tested but not shipped: the release lead).
 2. **Start one only when the next step needs it:** product code or art that no open session can do. One at a time. The next one only when the next step needs it too.
 3. **Look first.** A session that is open, or archived and fit to reopen, gets the job by message. There is never a second lead for one area.
-4. **Always under the one who starts it.** The main session is the only top-level session: leads stand under it, workers under their lead. A tool that cannot do that starts none and does the roles itself, one after another.
-5. **Never more than:** one lead for each area, two workers in a team, and eleven sessions open besides the main one, leads and workers together. More needs the owner's yes.
+4. **Always under the one who starts it.** The main session is the only top-level session: leads stand under it, and workers are subagents inside their lead. A tool that cannot do that starts none and does the roles itself, one after another.
+5. **Never more than:** one lead for each area, and two workers of a team at work at once. More needs the owner's yes.
 6. **Say it** in one line before starting: which session, for what.
 7. **Close what is finished** ("Closing a session") at once after its work is joined, and look through the list again when picking up and before starting another.
 
 ### In Orca
 
-Orca can show the hierarchy. A session's place in the list comes from its workspace, so every lead and worker gets one made by Orca, under the one who starts it:
+Orca can show the hierarchy. A session's place in the list comes from its workspace, so every lead gets one made by Orca, under the main session. Workers are subagents and do not appear in the list:
 
 ```
 "$ORCA_CLI_COMMAND" worktree create --name "<name>" --parent-worktree active --branch <branch> --base-branch <branch to start from> --agent claude --model <id> --effort <level> --prompt '<read the brief at this path>' --json
 ```
 
-- Workspaces that Orca did not make (such as those under `.claude/worktrees/`) stay hidden in Orca's list. Do not start a lead or worker there.
-- Names: `Orca · <project> <team> lead`, `Orca · <project> <team> · <task>`. Every Orca session and workspace name starts with `Orca · `, so that nobody mistakes it for a session of another app: the chat is renamed right after the start with `chat rename --session orca_session_id:<id> --name 'Orca · ...'`. Branches: `claude/<team>-lead`, `claude/<task>`. Put a longer brief into a file and name its path.
+- Workspaces that Orca did not make (such as those under `.claude/worktrees/`) stay hidden in Orca's list. Do not start a lead there.
+- Names: `Orca · <project> <team> lead`. Every Orca session and workspace name starts with `Orca · `, so that nobody mistakes it for a session of another app: the chat is renamed right after the start with `chat rename --session orca_session_id:<id> --name 'Orca · ...'`. Branches: `claude/<team>-lead`, and `claude/<task>` for a worker. Put a longer brief into a file and name its path.
 - Reports and questions go by Orca mail, never typed into another session: `orchestration send --to orca_session_id:<id> --type merge_ready|question|status --subject '...' --body-file <file>`. A `status` wakes nobody: READY is `merge_ready`, BLOCKED and everything that needs an answer is `question`, work passed on is `handoff`.
 - Keep the card true: `worktree set --worktree active --comment '<status>'`.
 - Close: after the checks of "Closing a session", `worktree set --workspace-status completed`. `worktree rm` deletes the folder: only for a workspace you started, everything joined, nothing unsaved, never with `--force`.
@@ -145,7 +163,7 @@ The owner chooses the main session's model. The owner's own limits for the proje
 
 - A long history costs more with every turn. When the notes are true, a fresh session is cheaper than a long one.
 - Keep a session on one model for its whole task.
-- At most two workers of a team at work at once, and a worker only when there is work. A job of a few minutes goes to a session that is already open.
+- At most two workers of a team at work at once, and a worker only when there is work. A job of a few minutes the lead does itself.
 - A tool that cannot choose a model for each session, or cannot start sessions, does the roles itself one after another on the Middle tier, with the same notes and tests.
 
 ### Limits
@@ -245,14 +263,14 @@ After a stop it begins by building `main`, starting it and running the main chec
 
 ## Closing a session
 
-Close a worker as soon as its work is joined. Check first:
+A subagent ends by itself. Its worktree and branch are removed only after its work is joined. A session of its own is archived. Check first:
 
 - it is idle, and no message of the owner in it is unanswered
 - nothing is uncommitted, and no ignored file in its folder is still needed
 - every commit is in the other branch
 - no program runs from its folder
 
-Archive it, so that it can be reopened. Delete only when the owner says so. Leads stay until the owner says otherwise.
+An archived session can be reopened. Delete only when the owner says so. Leads stay until retired ("Leads: how long they live").
 
 ## Reporting
 

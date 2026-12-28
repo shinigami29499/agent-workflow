@@ -151,7 +151,7 @@ These limits come before every other rule about sessions.
 
 Work that runs at the same time spends the plan limit faster, so its width follows the account. Read plan and usage before starting a lead or a group of workers.
 
-- **Plan:** `.local/plan` (ignored by Git, so each person has their own) holds one number: `20`, `100` or `200`. An individual plan is its monthly price in USD (`20` Pro, `100` or `200` Max). A Team Standard seat counts as `20`, a Team Premium seat as `100`. Missing, and the tool does not name the plan or seat: ask once and write the answer. No answer: work as `20`.
+- **Plan:** `.local/plan` (ignored by Git, so each person has their own) holds two lines: the number `20`, `100` or `200`, and the account it belongs to, as the tool names it. An individual plan is its monthly price in USD (`20` Pro, `100` or `200` Max). A Team Standard seat counts as `20`, a Team Premium seat as `100`. **A new account is asked again:** when picking up, compare the account with the file. File missing, another account, or the account cannot be told: do not use the old number. Unless the tool names the plan or seat, ask once and write the answer. Until then, work as `20`.
 - **Usage:** where the tool shows it, read the percent used of the short and weekly limits. The fuller one counts. Elsewhere, go by the plan and stop at the first limit warning.
 - A change of plan changes the running sessions too, not only new ones.
 
@@ -354,9 +354,9 @@ In a project, the hook `.claude/hooks/workflow-sync.sh` shows each person the en
 
 ## Picking up after a stop
 
-One request such as "continue" is enough. Ask the owner nothing that can be read here.
+One request such as "continue" is enough. Ask the owner nothing that can be read here; the plan or seat of a new account cannot.
 
-1. Read `STATE.md`, then this file. You are the main session, unless your first message is a brief from another session.
+1. Read `STATE.md`, then this file. You are the main session, unless your first message is a brief from another session. Check that `.local/plan` belongs to this account ("Account and usage"); if not, ask for the plan or seat, and go on meanwhile.
 2. Compare it with what is there: `git status --short`, `git worktree list`, `git log --oneline -5 main`, and for each open branch `git log --oneline main..<branch>`. Git wins over the note.
 3. Read the note of each open branch: `git show <branch>:notes/<area>.md`, or the file in its folder, which may be newer. Then the logs of its open workers.
 4. Look at the session list. Leads that are there and answer go on. Do not start all the missing leads: start one only when the next step needs it, with its note and branch in the brief. Commit uncommitted work in its old folder as `WIP` first (where allowed); never throw it away.

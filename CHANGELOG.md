@@ -2,6 +2,15 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 2.1 · 2026-12-28 · A new account is asked for its plan again
+
+- **Before:** the plan or seat was asked once on a computer, so another account worked with the old number.
+- **After:** `.local/plan` also names the account. Another account, or one that cannot be told, is asked again and works as `20` until it answers.
+- **Why:** the owner switches accounts, and each has its own limits.
+- **Read:** `WORKFLOW.md` "Account and usage".
+- **On the next request:** compare the account with `.local/plan`; ask when they differ.
+- **Ask first:** nothing.
+
 ### 2.0 · 2026-12-28 · Short prompts, contractor, parallel work, sizing by plan, change logs
 
 A major number, because rules are reversed: the main session now does small work, the two-worker limit is gone, and near the usage limit no new work starts.

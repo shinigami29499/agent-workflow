@@ -31,7 +31,7 @@ Talk as to a colleague: the task and its target. No need to know a skill or agen
 
 | It asks | You answer |
 | --- | --- |
-| Which plan or seat (once on this computer) | 20, 100 or 200. No answer counts as 20 |
+| Which plan or seat (once for each account, again after a switch) | 20, 100 or 200. No answer counts as 20 |
 | To commit or push | Yes or no, once per branch |
 | Which target | One short answer |
 | Money, sign-in, install, delete for good, publish, message a person | Yes or no |

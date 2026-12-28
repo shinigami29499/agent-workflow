@@ -81,6 +81,7 @@ Orca can show the hierarchy. A session's place in the list comes from its worksp
 
 ## Deciding
 
+- Do not ask the owner the obvious. Confident that it suits their taste: do it and name the decision in READY. Unsure: take what is nearest to their words, easy to change. Still asked, once and with a recommendation, while other work goes on: money, signing in, downloads and installs, deleting for good, messages to people, and what the owner said they want to see first.
 - **Judge every ask before doing it** (main session and every lead).
   - Wrong (a wrong fact, or it would break another thing or an earlier decision): say so first, with the reason and what would work instead. Never build it silently, never drop it silently. The call stays with the owner.
   - Right: do it as asked.

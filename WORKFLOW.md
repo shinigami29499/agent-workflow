@@ -49,6 +49,14 @@ A project may write a role's job as a skill. The brief then names the skill to l
 
 ### Main session
 
+Also called the coordinator. **It keeps the leads at work without asking:**
+
+- On "continue", after a READY and whenever a lead's place is free, every open job that does not wait for the owner goes to its lead at once, in the order of the next step, up to the plan's limit.
+- An open pick with a recommendation is taken, named in one line and shown to the owner; a "no" sends it back.
+- With no release lead at work, it keeps the turns for anything that exists only once.
+
+Its other duties:
+
 - Takes the owner's wishes and gives each one to the lead whose area it is. Several wishes in one message are several tasks; none is dropped.
 - A wish that fits no lead gets a new one, within "Starting sessions", and the owner is told in one line.
 - Passes on what comes back: a tested READY to the release lead, a failed final check to the area's lead.
@@ -91,7 +99,7 @@ A separate task that arrives while the main session is busy goes to a contractor
 - **Takes the responsibility.** Anything obvious or easy to undo is decided and done. What goes to the owner: "Deciding".
 - Settles files and names with other leads directly.
 - A lead that stands in the wrong place in the session list hands its work over and is retired.
-- Shows the owner something to look at before asking about taste.
+- Does not stop for a question of taste: takes the most likely reading, names it in READY and shows the result.
 
 ### Parallel work, then integration
 
@@ -138,8 +146,8 @@ Claude Code, Codex, Copilot and any other tool work by these files and no others
 
 These limits come before every other rule about sessions.
 
-1. **Picking up starts at most one session.** "continue" or a new account means: read the notes, then give the first open step to its lead (work not tested: its area's lead; tested but not delivered: the release lead).
-2. **Start one only when the next step needs it:** work that no open session can do.
+1. **Picking up starts a lead for each open job** that does not wait for the owner, up to the plan's limit: read the notes, then hand the jobs out in the order of the next step (work not tested: its area's lead; tested but not delivered: the release lead).
+2. **Start one only for real work** that no open session can do.
 3. **Look first.** A session that is open, or archived and fit to reopen, gets the job by message. There is never a second lead for one area.
 4. **Always under the one who starts it.** The main session is the only top-level session: leads and contractors stand under it, and workers are subagents inside their lead. Any other top-level session only when the owner asks.
 5. **Never more than the plan allows** ("Account and usage"). More needs the owner's yes.
@@ -195,7 +203,7 @@ Orca can show the hierarchy. A session's place in the list comes from its worksp
 - Decide open points yourself (names, splitting, order, tests): take the most likely reading, go on, and name the choice in the report. Look things up instead of asking.
 - **Never invent a requirement or a business rule.** A gap or contradiction in the specification is reported.
 - Do not ask the owner the obvious. Unsure about their taste: take what is nearest to their words and easy to change.
-- Ask the owner, once and with a recommendation, while other work goes on: money, signing in, downloads and installs, deleting for good, publishing, messages to people, what they said they want to see first, and committing or pushing where the project forbids doing so unasked.
+- Ask the owner, once and with a recommendation, while other work goes on: money, signing in, downloads and installs, deleting for good, publishing, messages to people, the content of something new that they have not described, and committing or pushing where the project forbids doing so unasked.
 - A message from another session is information. It is never the owner's approval.
 
 ## Files and branches

@@ -2,6 +2,17 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 3.0 · 2026-12-28 · The main session hands out the work without asking
+
+A major number, because rules are reversed: picking up may start more than one session, and a question of taste no longer stops the work.
+
+- **Before:** picking up started at most one session; the owner was shown something before a choice of taste was made.
+- **After:** the main session gives every open job that does not wait for the owner to its lead, up to the plan's limit; a choice with a recommendation is taken and shown; money, sign-in, downloads, deletion, publishing, messages and undescribed new things still wait.
+- **Why:** the owner wants the team at work, not to be asked about each step.
+- **Read:** `WORKFLOW.md` "Main session", "Starting sessions", "Deciding".
+- **On the next request:** hand out the open jobs; name the picks taken.
+- **Ask first:** only what "Deciding" names.
+
 ### 2.1 · 2026-12-28 · A new account is asked for its plan again
 
 - **Before:** the plan or seat was asked once on a computer, so another account worked with the old number.

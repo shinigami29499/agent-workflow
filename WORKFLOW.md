@@ -74,7 +74,7 @@ Orca can show the hierarchy. A session's place in the list comes from its worksp
 ```
 
 - Workspaces that Orca did not make (such as those under `.claude/worktrees/`) stay hidden in Orca's list. Do not start a lead or worker there.
-- Names: `<project> <team> lead`, `<project> <team> · <task>`. Branches: `claude/<team>-lead`, `claude/<task>`. Put a longer brief into a file and name its path.
+- Names: `Orca · <project> <team> lead`, `Orca · <project> <team> · <task>`. Every Orca session and workspace name starts with `Orca · `, so that nobody mistakes it for a session of another app: the chat is renamed right after the start with `chat rename --session orca_session_id:<id> --name 'Orca · ...'`. Branches: `claude/<team>-lead`, `claude/<task>`. Put a longer brief into a file and name its path.
 - Reports and questions go by Orca mail, never typed into another session: `orchestration send --to orca_session_id:<id> --type merge_ready|question|status --subject '...' --body-file <file>`. A `status` wakes nobody: READY is `merge_ready`, BLOCKED and everything that needs an answer is `question`, work passed on is `handoff`.
 - Keep the card true: `worktree set --worktree active --comment '<status>'`.
 - Close: after the checks of "Closing a session", `worktree set --workspace-status completed`. `worktree rm` deletes the folder: only for a workspace you started, everything joined, nothing unsaved, never with `--force`.

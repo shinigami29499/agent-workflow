@@ -2,6 +2,15 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 3.1 · 2026-12-28 · Session names end with the tool
+
+- **Before:** Orca sessions and workspaces started with `Orca · `; other tools had no mark.
+- **After:** every session name ends with the tool it runs in: `<project> · <role> · <tool>`.
+- **Why:** sessions of different apps sit side by side and get mistaken for each other.
+- **Read:** `WORKFLOW.md` "Roles", "In Orca".
+- **On the next request:** end your session's name with your tool.
+- **Ask first:** nothing.
+
 ### 3.0 · 2026-12-28 · The main session hands out the work without asking
 
 A major number, because rules are reversed: picking up may start more than one session, and a question of taste no longer stops the work.

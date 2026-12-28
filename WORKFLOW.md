@@ -42,7 +42,7 @@ Owner
     Release lead        joins tested work, checks it runs together, delivers
 ```
 
-A lead is named `Lead · <area>`, a contractor `Contractor · <task>`.
+A lead is named `<project> · <area> lead · <tool>`, a contractor `<project> · Contractor · <task> · <tool>`. **Every session name ends with the tool it runs in** (`Claude`, `Orca`, `Codex`, `Copilot`), the main session's too (`<project> · Coordinator · <tool>`), so that nobody mistakes one for another. Name or rename the session right after its start.
 A tool that cannot start sessions or subagents does the roles itself, one after another, with the same notes. Where it starts no lead session, the main session is the lead and the limit on its own work does not apply.
 
 A project may write a role's job as a skill. The brief then names the skill to load. There are no fixed agent types: the lead chooses the subagent type, the model and how many. Each rule lives in one place: this file says who does what, a role skill says how to do the job, a work skill says what the output is.
@@ -188,7 +188,7 @@ Orca can show the hierarchy. A session's place in the list comes from its worksp
 ```
 
 - Workspaces that Orca did not make (such as those under `.claude/worktrees/`) stay hidden in Orca's list. Do not start a lead there.
-- Names: `Orca · <project> <area> lead`. Every Orca session and workspace name starts with `Orca · `, so that nobody mistakes it for a session of another app: the chat is renamed right after the start with `chat rename --session orca_session_id:<id> --name 'Orca · ...'`. Branches: `claude/<area>-lead`, and `claude/<task>` for a worker. Put a longer brief into a file and name its path.
+- Names: as under "Roles", ending in ` · Orca`, the workspace too: the chat is renamed right after the start with `chat rename --session orca_session_id:<id> --name '... · Orca'`. Branches: `claude/<area>-lead`, and `claude/<task>` for a worker. Put a longer brief into a file and name its path.
 - Reports and questions go by Orca mail, never typed into another session: `orchestration send --to orca_session_id:<id> --type merge_ready|question|status --subject '...' --body-file <file>`. A `status` wakes nobody: READY is `merge_ready`, BLOCKED and everything that needs an answer is `question`, work passed on is `handoff`.
 - Keep the card true: `worktree set --worktree active --comment '<status>'`.
 - Close: a finished worker session and a retired lead are taken off the list, so that nothing old is mistaken for live: `worktree rm --worktree path:<folder>` after the checks of "Closing a session". It deletes the folder and keeps the branch. Never with `--force` or `--delete-branch`, and only where the owner has said old sessions may be closed without asking.

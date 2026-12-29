@@ -42,7 +42,7 @@ Owner
     Release lead        joins tested work, checks it runs together, delivers
 ```
 
-A lead is named `<project> · <area> lead · <tool>`, a contractor `<project> · Contractor · <task> · <tool>`. **Every session name ends with the tool it runs in** (`Claude`, `Orca`, `Codex`, `Copilot`), the main session's too (`<project> · Coordinator · <tool>`), so that nobody mistakes one for another. Name or rename the session right after its start.
+Session names read `<tool> - <project> - <role>`: `<tool> - <project> - Coordinator`, `<tool> - <project> - <area> lead`, `<tool> - <project> - Contractor <task>`, where the tool is the app it runs in (`Claude`, `Orca`, `Codex`, `Copilot`), so that nobody mistakes one for another. Name or rename the session right after its start.
 A tool that cannot start sessions or subagents does the roles itself, one after another, with the same notes. Where it starts no lead session, the main session is the lead and the limit on its own work does not apply.
 
 A project may write a role's job as a skill. The brief then names the skill to load. There are no fixed agent types: the lead chooses the subagent type, the model and how many. Each rule lives in one place: this file says who does what, a role skill says how to do the job, a work skill says what the output is.
@@ -188,7 +188,7 @@ Orca can show the hierarchy. A session's place in the list comes from its worksp
 ```
 
 - Workspaces that Orca did not make (such as those under `.claude/worktrees/`) stay hidden in Orca's list. Do not start a lead there.
-- Names: as under "Roles", ending in ` · Orca`, the workspace too: the chat is renamed right after the start with `chat rename --session orca_session_id:<id> --name '... · Orca'`. Branches: `claude/<area>-lead`, and `claude/<task>` for a worker. Put a longer brief into a file and name its path.
+- Names: as under "Roles", the workspace too: the chat is renamed right after the start with `chat rename --session orca_session_id:<id> --name 'Orca - <project> - <role>'`. Branches: `claude/<area>-lead`, and `claude/<task>` for a worker. Put a longer brief into a file and name its path.
 - Reports and questions go by Orca mail, never typed into another session: `orchestration send --to orca_session_id:<id> --type merge_ready|question|status --subject '...' --body-file <file>`. A `status` wakes nobody: READY is `merge_ready`, BLOCKED and everything that needs an answer is `question`, work passed on is `handoff`.
 - Keep the card true: `worktree set --worktree active --comment '<status>'`.
 - Close: a finished worker session and a retired lead are taken off the list, so that nothing old is mistaken for live: `worktree rm --worktree path:<folder>` after the checks of "Closing a session". It deletes the folder and keeps the branch. Never with `--force` or `--delete-branch`, and only where the owner has said old sessions may be closed without asking.
@@ -362,9 +362,11 @@ In a project, the hook `.claude/hooks/workflow-sync.sh` shows each person the en
 
 ## Picking up after a stop
 
-One request such as "continue" is enough. Ask the owner nothing that can be read here; the plan or seat of a new account cannot.
+**"continue" is a command.** When the owner writes it (or plainly means it) in a chat, that chat is the main session from then on, whether it is new or has been doing something else. One exception: a chat that a brief started as a lead, contractor or worker keeps its role and goes on with its own task. The one word starts everything below; ask the owner nothing that can be read here (the plan or seat of a new account cannot).
 
-1. Read `STATE.md`, then this file. You are the main session, unless your first message is a brief from another session. Check that `.local/plan` belongs to this account ("Account and usage"); if not, ask for the plan or seat, and go on meanwhile.
+First take the seat: rename the chat `<tool> - <project> - Coordinator`, write this session and the date into `STATE.md` with the one before, and tell a reachable old main session that it has been replaced. There are never two.
+
+1. Read `STATE.md`, then this file. Check that `.local/plan` belongs to this account ("Account and usage"); if not, ask for the plan or seat, and go on meanwhile.
 2. Compare it with what is there: `git status --short`, `git worktree list`, `git log --oneline -5 main`, and for each open branch `git log --oneline main..<branch>`. Git wins over the note.
 3. Read the note of each open branch: `git show <branch>:notes/<area>.md`, or the file in its folder, which may be newer. Then the logs of its open workers.
 4. Look at the session list. Leads that are there and answer go on. Do not start all the missing leads: start one only when the next step needs it, with its note and branch in the brief. Commit uncommitted work in its old folder as `WIP` first (where allowed); never throw it away.
@@ -372,6 +374,9 @@ One request such as "continue" is enough. Ask the owner nothing that can be read
 6. A half-written unit: restart that unit only, with the same brief and owned files.
 7. Work that was not tested goes to its own area first.
 8. Write the new sessions into `STATE.md` and tell the owner in a few lines where things stand.
+9. Keep going: a free lead gets the next job, tested work is delivered, a READY is passed on, until the owner says stop or "wrap up".
+
+**"wrap up" is the other half.** Each lead finishes only the step in its hands, commits, pushes, writes its note and stops. A delivery that is running is finished; no other one is started. The main session gathers the notes, merges them into `main`, writes the next steps into `STATE.md`, and only then tells the owner it is safe to switch account or app.
 
 Worker and lead branches that were never pushed exist only on the computer they were made on.
 

@@ -2,6 +2,15 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 3.2 · 2026-12-29 · "continue" and "wrap up"; names are tool, project, role
+
+- **Before:** "continue" made a session the main one only as its first message; session names ended with the tool.
+- **After:** "continue" in any chat that was not briefed as a lead or worker makes it the main session and starts the whole circuit; "wrap up" saves all work so another account or app can go on. Names read `<tool> - <project> - <role>`.
+- **Why:** the owner should not have to say each time what to start.
+- **Read:** `WORKFLOW.md`.
+- **On the next request:** rename your session.
+- **Ask first:** nothing.
+
 ### 3.1 · 2026-12-28 · Session names end with the tool
 
 - **Before:** Orca sessions and workspaces started with `Orca · `; other tools had no mark.

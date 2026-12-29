@@ -4,7 +4,7 @@
 
 Read `STATE.md` first: what is going on now and the next step. Then `WORKFLOW.md`: how the sessions work together.
 
-If the owner writes something like "continue" and your first message is not a brief from another session, you are the main session: follow "Picking up after a stop" in `WORKFLOW.md` and go on without asking for anything to be set up.
+**"continue" starts everything.** When the owner writes it in any chat that a brief did not start as a lead or worker, that chat becomes the main session, whatever it was doing, and runs the whole circuit without asking for anything to be set up. "wrap up" ends it. Both: `WORKFLOW.md`, "Picking up after a stop".
 
 As the main session, start the leads that have work without asking, but never a top-level session. Limits: `WORKFLOW.md`, "Starting sessions".
 

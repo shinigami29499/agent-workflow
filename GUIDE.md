@@ -14,7 +14,8 @@ Talk as to a colleague: the task and its target. No need to know a skill or agen
 | A review before approval | `Review it, is it ready to build?` | Ready / not ready, with the gaps |
 | Code written | `Build the export report` | Checks what exists, splits, builds, integrates, tests |
 | A check of the code | `Does the code match the design?` | Read only, status table |
-| To go on after a break | `continue` | Reads the notes, does the first open step |
+| To go on after a break, or from another chat | `continue` | This chat becomes the main session, reads the notes and starts the work |
+| To switch account or app | `wrap up` | Saves and pushes everything, then says when it is safe |
 | Delivery | `Prepare the merge request` | Checks the branch, writes the text |
 
 ## What you will see

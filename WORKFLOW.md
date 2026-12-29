@@ -292,6 +292,7 @@ A session can stop at any moment, and another account cannot read its chat. Ever
 | `notes/confirmed/<subject>.md` | main session, from the owner's words | kept |
 
 - **Main session:** a new wish goes into `STATE.md` in the owner's words before the order goes out. Update it after each READY, merge, test, release and decision. It says what is true now, not what happened. Finished things leave it. At most about 100 lines.
+- **A done or stale job leaves `STATE.md`, as a worker's log is removed:** in the same turn it is finished, replaced or dropped. What stays true goes first into the area's note, `notes/confirmed/` or these rules. Git keeps the old text.
 - **Lead and worker:** write the note when you take the task, after every step and before every long job. The next step in it must be one that someone else could do at once.
 - Commit after every step that stands alone, and never sit on more than about 20 minutes of work. Start the message with `WIP` when it was not checked.
 - **Where the project forbids committing unasked:** the main session asks once per branch and records the answer in `STATE.md`, "Standing yes". Without a yes, the notes on disk carry the work on the same computer only.

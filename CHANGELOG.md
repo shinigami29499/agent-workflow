@@ -2,6 +2,15 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 3.10 · 2026-12-30 · Done and stale jobs leave STATE.md
+
+- **Before:** "finished things leave it" was one clause, easy to pass over, and the state page grew far past its limit.
+- **After:** a done or stale job is removed in the same turn, like a worker's log. What stays true is moved first.
+- **Why:** an old page costs reading at every pick-up and hides what is true now.
+- **Read:** `WORKFLOW.md` "Write it down as you go".
+- **On the next request:** nothing.
+- **Ask first:** nothing.
+
 ### 3.9 · 2026-12-29 · No owner lock on the rules
 
 - **Before:** a hook ran before every file edit and the rules could be locked to one person. The hook command failed under Copilot on Windows, so every edit there was denied.

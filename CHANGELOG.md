@@ -2,6 +2,15 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 3.12 · 2026-12-30 · The owner can allow several heavy jobs
+
+- **Before:** one heavy job on a computer at a time, and none beside a live test.
+- **After:** one by default; the owner can set a higher number and a memory budget. All heavy jobs count together, free memory still decides, and each takes a lock for its slot.
+- **Why:** a computer with enough memory can run more than one job safely.
+- **Read:** `WORKFLOW.md`, the list of heavy job rules.
+- **On the next request:** nothing.
+- **Ask first:** nothing.
+
 ### 3.11 · 2026-12-30 · One task per session, then hand over
 
 - **Before:** a session could plan, build and go on into the next task; an error could be tried again and again.

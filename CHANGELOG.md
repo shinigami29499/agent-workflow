@@ -2,6 +2,17 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 4.0 · 2026-12-30 · The owner decides how many work at once
+
+A major number: the table that cut workers and leads by usage is removed.
+
+- **Before:** over 60% of a limit half the workers and leads, over 85% nothing new; the main session handed over at a half-full context; no role and no rule for housekeeping.
+- **After:** usage alone cuts nothing, the owner decides; the main session stays until the owner signs off; an optional Chore lead; what a finished job leaves behind is cleared up by a script that reports first.
+- **Why:** the owner of a project wants to set the width of the work, and housekeeping buried the main session while the drives filled.
+- **Read:** `WORKFLOW.md` "Chore lead", "Account and usage", "One task per session".
+- **On the next request:** nothing.
+- **Ask first:** removing anything that cannot be made again.
+
 ### 3.12 · 2026-12-30 · The owner can allow several heavy jobs
 
 - **Before:** one heavy job on a computer at a time, and none beside a live test.

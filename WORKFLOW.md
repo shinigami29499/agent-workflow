@@ -89,6 +89,10 @@ A separate task that arrives while the main session is busy goes to a contractor
 - Keeps the list of turns for anything that exists only once, such as an editor window, a device or a test server.
 - Writes no product code and starts no workers.
 
+### Chore lead
+
+Started when housekeeping would bury the main session. It looks after how the project is worked on: drafts of rule changes, the watch over memory and credit, clearing up after jobs, stale entries in the state note (the main session writes them out), disk use and the cost of checks. It writes no product code.
+
 ### Lead
 
 - Owns the quality of the area: splits the wish, checks every worker's result, joins the work and reports one READY for the whole wish.
@@ -183,13 +187,9 @@ The figures are first estimates: at every wrap-up note what it cost and correct 
 
 A lead is running while it works; an idle one does not count, and a contractor counts as one. Start as few as the work needs. On `20` a lead does its units itself, one after another, and keeps the worker for the second check.
 
-| Used | Do |
-| --- | --- |
-| Under 60% | As the plan says |
-| 60% to 85% | Half the workers and running leads, rounded down, at least 1 |
-| Over 85% | Start nothing new. Finish the units at work, write the notes, tell the owner the reset time |
+**The owner decides how many work at once.** Usage alone cuts no worker and no lead. The owner sets another number in words or in `STATE.md`. The plan table above and the handover before the credit runs out stay.
 
-The owner can set another number, in `STATE.md` or in words.
+**Clearing up.** After each finished job, what the job left behind is removed: test output, build caches of idle work folders, finished project copies, old temporary folders of this project. Use a script that reports first and then removes exactly what it listed; it follows no folder link, leaves builds and hand-written files, and touches nothing changed recently. The owner can give a standing yes for temporary data and caches that programs make again. Chat histories, installed programs, downloaded models, releases and art are always asked first.
 
 ### In Orca
 
@@ -334,7 +334,7 @@ While a task is open, everything the worker has made and knows lies where anothe
 - **The log is the plan and the handoff.** `PLAN` is its Plan part; `HANDOFF` is its top (Status, Result, Next step, the blocker). No separate `PLAN.md` or `HANDOFF.md`. Under 100 lines. Removed when the work is joined ("Every worker keeps a temporary work copy").
 - **Stop and hand over** at any of these. Write the log, commit, tell the level above. Only this task stops; the others go on.
   1. The plan of a work of more than one unit is written.
-  2. The context is 40 to 50% full. The main session writes `STATE.md` and asks the owner for a new chat and "continue".
+  2. The context is 40 to 50% full. Not the main session: it stays until the owner signs off, keeps `STATE.md` true, and lets the tool shorten its history.
   3. **Two strikes:** the same compile, lint or test error twice in a row. No third try and no guessing: write the exact lines and what was tried. A failure already recorded as known does not count.
 
 ## Read the log before going on

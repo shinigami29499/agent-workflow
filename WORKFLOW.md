@@ -368,7 +368,6 @@ In a project, the hook `.claude/hooks/workflow-sync.sh` shows each person the en
 ## Changing these rules
 
 - A new rule about sessions goes here, a rule about the output into the matching skill, never only into a private memory.
-- A project may name one **owner** of its rules, skills and hooks: `.claude/SKILL_RULES.md`.
 - A rule that changes in a project and is general is brought back to this general repository in the same turn, without anything of the project, with an entry in that repository's `CHANGELOG.md`, and pushed where this repository is in Git. If it is public, read the whole diff for project names, paths, people and secrets before every push.
 - The project's `STATE.md` says up to which version they are in step. On picking up, compare and carry over what is general before other work.
 

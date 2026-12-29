@@ -8,8 +8,7 @@ How several AI coding sessions work on one project without getting in each other
 2. Copy everything in `templates/` there too, including the hidden `.claude/` folder and `.gitattributes`. If the project already has `CLAUDE.md`, `AGENTS.md`, `.gitattributes` or `.claude/settings.json`, add the text to them instead of replacing them.
 3. Fill in the places in `<angle brackets>`: the teams, the live test, the output folders, the limits and the date in `WORKFLOW_CHANGELOG.md`.
 4. Add `.local/` to `.gitignore`.
-5. Optional: to let one person control the rules, write their handle into `.claude/OWNER`.
-6. Commit and push.
+5. Commit and push.
 
 From then on, one request such as "continue" is enough to start or resume work.
 
@@ -29,10 +28,9 @@ From then on, one request such as "continue" is enough to start or resume work.
 | [templates/notes/confirmed/_TEMPLATE.md](templates/notes/confirmed/_TEMPLATE.md) | decisions the owner confirmed |
 | [templates/BRIEF.md](templates/BRIEF.md) | how an order to a session looks |
 | [templates/READY.md](templates/READY.md) | how a finished piece of work is reported |
-| [templates/.claude/SKILL_RULES.md](templates/.claude/SKILL_RULES.md) | owner of the rules, compatibility of scripts |
+| [templates/.claude/SKILL_RULES.md](templates/.claude/SKILL_RULES.md) | compatibility of scripts |
 | [templates/.claude/hooks/workflow-sync.sh](templates/.claude/hooks/workflow-sync.sh) | shows unseen log entries on the next prompt |
-| [templates/.claude/hooks/skill-guard.sh](templates/.claude/hooks/skill-guard.sh) | blocks edits of the rules by others than the owner |
 | [templates/.claude/scripts/log-since.sh](templates/.claude/scripts/log-since.sh) | reads a change log from a given version |
-| [templates/.claude/settings.json](templates/.claude/settings.json) | wires the two hooks in Claude Code |
+| [templates/.claude/settings.json](templates/.claude/settings.json) | wires the hook in Claude Code |
 
 `BRIEF.md` and `READY.md` are patterns for messages.

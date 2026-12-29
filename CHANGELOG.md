@@ -2,6 +2,15 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 3.9 · 2026-12-29 · No owner lock on the rules
+
+- **Before:** a hook ran before every file edit and the rules could be locked to one person. The hook command failed under Copilot on Windows, so every edit there was denied.
+- **After:** no edit hook and no owner lock.
+- **Why:** the owner: "remove the blocking logic as well as the block hook".
+- **Read:** `templates/.claude/SKILL_RULES.md`.
+- **On the next request:** nothing.
+- **Ask first:** nothing.
+
 ### 3.6 · 2026-12-29 · One silent watcher for any tool
 
 - **Before:** watching was tied to one session and one tool.

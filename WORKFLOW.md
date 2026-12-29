@@ -277,7 +277,7 @@ The owner chooses the main session's model. The owner's own limits for the proje
 
 ### Limits
 
-- **Heavy jobs** (editors, renders, builds, live tests) count together. One at a time, unless the owner sets a higher number and a memory budget for them in `STATE.md`. Free memory still decides, and each job takes a lock of its own for its slot. One job at a time on the same files. Stop only programs you started.
+- **Heavy jobs** (editors, renders, builds, live tests) count together. One at a time, unless the owner sets a higher number and a memory budget for them in `STATE.md`. Free memory still decides, and each job takes a lock of its own for its slot. One job at a time on the same files. Close a heavy program you started once its job is done; one the owner opened, or one another job uses, stays open. Stop only programs you started.
 - A usage limit can stop everything at any moment, so the notes must always be true.
 
 ## Write it down as you go

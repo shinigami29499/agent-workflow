@@ -2,6 +2,15 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 4.1 · 2026-12-30 · Close the heavy program you started
+
+- **Before:** nothing said whether an editor or other heavy tool stays open after a job.
+- **After:** whoever started it closes it when the job is done; one the owner opened, or one another job uses, stays open.
+- **Why:** idle heavy programs hold the memory the next job needs.
+- **Read:** `WORKFLOW.md`, the heavy job rules.
+- **On the next request:** close such a program of yours that no job needs.
+- **Ask first:** closing what the owner opened.
+
 ### 4.0 · 2026-12-30 · The owner decides how many work at once
 
 A major number: the table that cut workers and leads by usage is removed.

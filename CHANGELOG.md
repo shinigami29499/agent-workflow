@@ -2,6 +2,15 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 3.4 · 2026-12-29 · The limits are watched without cost
+
+- **Before:** the main session was to look at the limits every half hour, which itself cost credit.
+- **After:** where a script can read the limits, it waits in the background and wakes the session only at the floor.
+- **Why:** watching should not use up what it protects.
+- **Read:** `WORKFLOW.md` "Account and usage".
+- **On the next request:** nothing.
+- **Ask first:** nothing.
+
 ### 3.3 · 2026-12-29 · Hand over before the credit runs out
 
 - **Before:** near the limit, nothing new was started; nothing made sure the work was saved in time.

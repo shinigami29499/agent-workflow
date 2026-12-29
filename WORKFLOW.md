@@ -167,7 +167,7 @@ Work that runs at the same time spends the plan limit faster, so its width follo
 
 - **Left** is 100 minus the fuller of the short and the weekly limit, read where the tool shows it.
 - **Reserve** is what saving everything still needs: 5% for the main session, 2% for each lead with unsaved work, and what the step in hand still needs (a delivery: 5%).
-- **Look** before starting a lead or a job, after each READY, and at least every half hour while teams work.
+- **Watch without paying for it.** Each look by a session costs credit. Where a script can read the limits, run one in the background that waits and wakes the main session only when the reserve plus 5% is reached; the session reads them itself only when it is awake anyway. Where no script can, look before starting a lead or a job and after each READY.
 - **Before a job** estimate its cost (a small fix 2%, a step with its test 8%, a whole feature 15%). A job that does not fit above the reserve is not started.
 - **Left under twice the reserve:** start nothing new. **Under the reserve plus 5%:** wrap up now, then say what is saved, what is not finished and when the limit resets.
 

@@ -2,6 +2,17 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 5.0 · 2026-12-30 · A short gate before a release; fast and cheap work
+
+A major number: testing before a release may now be cut to a few named checks.
+
+- **Before:** all picked checks stood before a release; no rule on speed and cost.
+- **After:** the owner may name a short gate, with everything else checked after the release; new part "Fast and cheap".
+- **Why:** waiting for checks and reading long notes cost time and credit.
+- **Read:** `WORKFLOW.md` "Fast and cheap", "Testing and review".
+- **On the next request:** give your note a short `Now` part.
+- **Ask first:** naming the gate is the owner's.
+
 ### 4.1 · 2026-12-30 · Close the heavy program you started
 
 - **Before:** nothing said whether an editor or other heavy tool stays open after a job.

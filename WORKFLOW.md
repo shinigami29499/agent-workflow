@@ -403,7 +403,18 @@ First take the seat: rename the chat `<tool> - <project> - Coordinator`, write t
 
 Worker and lead branches that were never pushed exist only on the computer they were made on.
 
+## Fast and cheap
+
+- A chore done twice gets a script: joining branches and looking for secrets before a push, keeping a retired session's untracked files, waiting for memory and a lock before a heavy job, clearing up, the pre-release checks.
+- Cheap models do the fetching (searches, log reading, check runs) as subagents; strong ones do the judgement. Independent parts run side by side.
+- Divide by files. Merge `main` into an open branch after every release.
+- One turn at a thing that exists only once serves several areas.
+- A note starts with a short `Now` part, the only part read by default. Rules read by every session stay short; the rest is split into files read when needed.
+- Reports are a few lines: result, commit, what was not checked.
+
 ## Testing and review
+
+**A short gate before a release.** The owner may name a few checks as the only ones that stand before a release (for example: it builds, starts and does its main task once; old user data still loads; an update downloads), each a command with an exit code. Then every other check in this section runs after the release, its faults go into the next version, and a fault that stops use is fixed and released at once. The second check for costly work and the look for secrets before a push stay.
 
 No separate tester session: in each area the member who did not make a thing tests it; a lead with one member or none tests itself.
 

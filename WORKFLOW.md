@@ -163,6 +163,16 @@ Work that runs at the same time spends the plan limit faster, so its width follo
 - **Usage:** where the tool shows it, read the percent used of the short and weekly limits. The fuller one counts. Elsewhere, go by the plan and stop at the first limit warning.
 - A change of plan changes the running sessions too, not only new ones.
 
+**Handing over before the credit runs out.** The main session starts "wrap up" by itself, without being asked.
+
+- **Left** is 100 minus the fuller of the short and the weekly limit, read where the tool shows it.
+- **Reserve** is what saving everything still needs: 5% for the main session, 2% for each lead with unsaved work, and what the step in hand still needs (a delivery: 5%).
+- **Look** before starting a lead or a job, after each READY, and at least every half hour while teams work.
+- **Before a job** estimate its cost (a small fix 2%, a step with its test 8%, a whole feature 15%). A job that does not fit above the reserve is not started.
+- **Left under twice the reserve:** start nothing new. **Under the reserve plus 5%:** wrap up now, then say what is saved, what is not finished and when the limit resets.
+
+The figures are first estimates: at every wrap-up note what it cost and correct them.
+
 | Plan | Workers at work at once | Leads running at once |
 | --- | --- | --- |
 | 20 | 1 | Up to 3 |

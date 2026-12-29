@@ -2,6 +2,15 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 3.3 · 2026-12-29 · Hand over before the credit runs out
+
+- **Before:** near the limit, nothing new was started; nothing made sure the work was saved in time.
+- **After:** the main session keeps a reserve for saving everything, estimated from the open work, and starts "wrap up" by itself when what is left gets close to it.
+- **Why:** saving and handing over costs credit too, and has to begin while there is some.
+- **Read:** `WORKFLOW.md` "Account and usage".
+- **On the next request:** nothing.
+- **Ask first:** nothing.
+
 ### 3.2 · 2026-12-29 · "continue" and "wrap up"; names are tool, project, role
 
 - **Before:** "continue" made a session the main one only as its first message; session names ended with the tool.

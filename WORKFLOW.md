@@ -326,6 +326,17 @@ While a task is open, everything the worker has made and knows lies where anothe
 - **Lead:** starts no worker without the name of its log in the brief, and lists each open worker with branch and log in its own note. It does not accept READY when the log is missing or old.
 - **Done:** when the lead has joined the work, the log and the temporary copy are removed, so old logs do not pile up; a new task gets a new log. What stays true goes into the area's note first, and files that are still needed get a lasting place. Nobody removes the copy of a task that is still open, or files they did not make.
 
+## One task per session
+
+- **One session, one task, one delivered commit.** A lead's batch is one task: one READY, one branch, one commit; `WIP` commits on the way are fine. An unrelated task gets a fresh session, which takes nothing over but the notes. The main session is the exception: it runs on through many tasks and commits its notes as it goes.
+- **Planning apart from building.** For work of more than one unit, looking around and planning end with the plan in the task's log. A fresh worker or lead builds it from that log. The one above starts it at once; nobody waits for the owner. A small task is planned and built in one.
+- **Subagents take the noisy work:** searching the code, reading many files, running check suites and linters and reading their logs, independent reviews of code and security. They return the result, not the output. The session keeps its context for core edits and decisions. The limits of "Account and usage" still count.
+- **The log is the plan and the handoff.** `PLAN` is its Plan part; `HANDOFF` is its top (Status, Result, Next step, the blocker). No separate `PLAN.md` or `HANDOFF.md`. Under 100 lines. Removed when the work is joined ("Every worker keeps a temporary work copy").
+- **Stop and hand over** at any of these. Write the log, commit, tell the level above. Only this task stops; the others go on.
+  1. The plan of a work of more than one unit is written.
+  2. The context is 40 to 50% full. The main session writes `STATE.md` and asks the owner for a new chat and "continue".
+  3. **Two strikes:** the same compile, lint or test error twice in a row. No third try and no guessing: write the exact lines and what was tried. A failure already recorded as known does not count.
+
 ## Read the log before going on
 
 Every session, main, lead and worker, does this before it goes on after any break: a stop, used-up credits, a restart, a shortened history, "continue", or a message about a task it has not touched for a while. What it remembers may be old.

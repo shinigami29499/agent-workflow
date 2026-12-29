@@ -2,6 +2,15 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 3.11 · 2026-12-30 · One task per session, then hand over
+
+- **Before:** a session could plan, build and go on into the next task; an error could be tried again and again.
+- **After:** one task and one delivered commit per session; big work is planned first and built by a fresh one; noisy work goes to subagents; stop and hand over at a finished plan, a context 40 to 50% full, or the same error twice. The task's log is the plan and the handoff. The main session is not held to one task, and known failures are no strike.
+- **Why:** a long, mixed context loses quality and costs more, and repeated guessing wastes the plan.
+- **Read:** `WORKFLOW.md` "One task per session".
+- **On the next request:** nothing.
+- **Ask first:** nothing.
+
 ### 3.10 · 2026-12-30 · Done and stale jobs leave STATE.md
 
 - **Before:** "finished things leave it" was one clause, easy to pass over, and the state page grew far past its limit.

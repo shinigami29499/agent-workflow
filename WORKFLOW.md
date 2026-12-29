@@ -173,6 +173,8 @@ Work that runs at the same time spends the plan limit faster, so its width follo
 
 The figures are first estimates: at every wrap-up note what it cost and correct them.
 
+**Memory.** Many sessions and heavy tools on one computer use up its memory. Where a script can read the free memory, one waits in the background and wakes the main session when it is low. Then end what is idle and saved, and start no session or heavy job until there is room.
+
 | Plan | Workers at work at once | Leads running at once |
 | --- | --- | --- |
 | 20 | 1 | Up to 3 |

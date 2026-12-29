@@ -2,6 +2,15 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 3.5 · 2026-12-29 · Free memory is watched
+
+- **Before:** nothing watched the computer's memory while several sessions worked.
+- **After:** where a script can read it, it wakes the main session when memory is low; idle saved sessions are ended first.
+- **Why:** too many sessions and tools at once can stop a build or crash an editor.
+- **Read:** `WORKFLOW.md` "Account and usage".
+- **On the next request:** nothing.
+- **Ask first:** nothing.
+
 ### 3.4 · 2026-12-29 · The limits are watched without cost
 
 - **Before:** the main session was to look at the limits every half hour, which itself cost credit.

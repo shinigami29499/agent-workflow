@@ -2,6 +2,15 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 3.6 · 2026-12-29 · One silent watcher for any tool
+
+- **Before:** watching was tied to one session and one tool.
+- **After:** "continue" starts one hidden watcher for credit and memory that outlives the chat's command and warns silently; "wrap up" stops it.
+- **Why:** the watch has to work the same whichever tool is in use.
+- **Read:** `WORKFLOW.md` "Account and usage".
+- **On the next request:** nothing.
+- **Ask first:** nothing.
+
 ### 3.5 · 2026-12-29 · Free memory is watched
 
 - **Before:** nothing watched the computer's memory while several sessions worked.

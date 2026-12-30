@@ -181,11 +181,11 @@ The figures are first estimates: at every wrap-up note what it cost and correct 
 
 | Plan | Workers at work at once | Leads running at once |
 | --- | --- | --- |
-| 20 | 1 | Up to 3 |
+| 20 | Up to 1 for each lead | Up to 3 |
 | 100 | Up to 3 | Up to 3 |
 | 200 | Each unit with no shared files, up to 8 | One for each area |
 
-A lead is running while it works; an idle one does not count, and a contractor counts as one. Start as few as the work needs. On `20` a lead does its units itself, one after another, and keeps the worker for the second check.
+A lead is running while it works; an idle one does not count, and a contractor counts as one. Start as few as the work needs. On `20` a lead does its units itself, one after another, and keeps its one worker for the second check or a separate unit.
 
 **The owner decides how many work at once.** Usage alone cuts no worker and no lead. The owner sets another number in words or in `STATE.md`. The plan table above and the handover before the credit runs out stay.
 

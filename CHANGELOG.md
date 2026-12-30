@@ -2,6 +2,15 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 5.2 · 2026-12-30 · One worker for each lead on the small plan
+
+- **Before:** on the smallest plan, one worker at a time over all teams.
+- **After:** up to one worker for each lead at work.
+- **Why:** one shared worker made leads wait for each other.
+- **Read:** `WORKFLOW.md`, the table of workers and leads.
+- **On the next request:** nothing.
+- **Ask first:** nothing.
+
 ### 5.1 · 2026-12-30 · The owner names the watched limit
 
 - **Before:** the watch went by the fuller of the short and long limits.

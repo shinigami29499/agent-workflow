@@ -2,6 +2,15 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 5.1 · 2026-12-30 · The owner names the watched limit
+
+- **Before:** the watch went by the fuller of the short and long limits.
+- **After:** the owner may name one of them.
+- **Why:** the two limits run out at very different speeds.
+- **Read:** `WORKFLOW.md` "Account and usage".
+- **On the next request:** nothing.
+- **Ask first:** nothing.
+
 ### 5.0 · 2026-12-30 · A short gate before a release; fast and cheap work
 
 A major number: testing before a release may now be cut to a few named checks.

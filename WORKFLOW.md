@@ -171,7 +171,7 @@ Work that runs at the same time spends the plan limit faster, so its width follo
 
 - **Left** is 100 minus the fuller of the short and the weekly limit, read where the tool shows it.
 - **Reserve** is what saving everything still needs: 5% for the main session, 2% for each lead with unsaved work, and what the step in hand still needs (a delivery: 5%).
-- **Watch without paying for it.** Each look by a session costs credit. Where a script can read the limits and the free memory, "continue" starts one hidden watcher that runs without a model, stays silent until something is low and then warns. It does not depend on the tool; a session that can be woken by a finished background command also waits on it. "wrap up" stops it. Where no script can, look before starting a lead or a job and after each READY.
+- **Watch without paying for it.** Each look by a session costs credit. Where a script can read the limits and the free memory, "continue" starts one hidden watcher that runs without a model, on the limit the owner names (the short one, the long one or the fuller of both), stays silent until something is low and then warns. It does not depend on the tool; a session that can be woken by a finished background command also waits on it. "wrap up" stops it. Where no script can, look before starting a lead or a job and after each READY.
 - **Before a job** estimate its cost (a small fix 2%, a step with its test 8%, a whole feature 15%). A job that does not fit above the reserve is not started.
 - **Left under twice the reserve:** start nothing new. **Under the reserve plus 5%:** wrap up now, then say what is saved, what is not finished and when the limit resets.
 

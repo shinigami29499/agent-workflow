@@ -414,6 +414,8 @@ Worker and lead branches that were never pushed exist only on the computer they 
 
 ## Testing and review
 
+**Test only what is complex.** No test for an easy case (words, pictures, colours, a layout move, one number) and none for behaviour that already worked and was not the subject of the change. Tests stand only for complex work: stored data, updates, rules that act on each other, new systems, shared core. Keep them in a test list with the reason for each; what is not on it is not run. Every fault found after a release gets a line in a bug list with what would have caught it, and the work flow is improved from that list. This comes before anything below that asks for more.
+
 **A short gate before a release.** The owner may name a few checks as the only ones that stand before a release (for example: it builds, starts and does its main task once; old user data still loads; an update downloads), each a command with an exit code. Then every other check in this section runs after the release, its faults go into the next version, and a fault that stops use is fixed and released at once. The second check for costly work and the look for secrets before a push stay.
 
 No separate tester session: in each area the member who did not make a thing tests it; a lead with one member or none tests itself.

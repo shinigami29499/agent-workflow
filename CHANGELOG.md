@@ -2,6 +2,15 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 6.1 · 2026-12-31 · Test only what is complex; a test list and a bug list
+
+- **Before:** checks were picked by what a change touched.
+- **After:** no test for easy cases or for what already worked; a test list for complex work and a bug list for faults found after a release.
+- **Why:** testing everything cost time and credit.
+- **Read:** `WORKFLOW.md` "Testing and review".
+- **On the next request:** a release lead reads it before testing.
+- **Ask first:** nothing.
+
 ### 6.0 · 2026-12-30 · A release ends its leads
 
 A major number: leads are no longer kept into the next release.

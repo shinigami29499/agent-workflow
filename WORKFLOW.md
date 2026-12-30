@@ -448,6 +448,15 @@ After a stop it begins by building `main`, starting it and running the main chec
 6. Where the owner has given a standing yes for releases, every completed feature that passed goes out without asking; only features that finish together share a release. Afterwards say which version is out and what is in it.
 7. **Every release carries patch notes.** Each area sends the text for its change with READY; the release lead gathers it, newest version first. Plain words about what the user will notice, grouped by kind, without code names or internal reasons. The notes go out with the release, where the user can read them, and the owner is told the same.
 
+## After a release
+
+The main session does this as soon as a release is out, without asking. It is the standing yes for these archives.
+
+1. **Carry the plans over.** Every plan, open job and unfinished piece goes into the state note with its branch. Leads of the next release take them from there.
+2. For each lead of the released phase: commit and push what its folder holds, and keep the ignored files that are still needed.
+3. Archive those leads, and leads of no later work with them. A lead still at work, or whose work is not in the release yet, stays until it is.
+4. Run the clearing up: report first, then delete.
+
 ## Closing a session
 
 A subagent ends by itself. Its worktree and branch are removed only after its work is joined. A session of its own is archived with the owner's yes, or their standing yes. Check first:
@@ -457,7 +466,7 @@ A subagent ends by itself. Its worktree and branch are removed only after its wo
 - every commit is in the other branch
 - no program runs from its folder
 
-An archived session can be reopened. Delete only when the owner says so. Leads stay until retired.
+An archived session can be reopened. Delete only when the owner says so. Leads stay until their release is out or they are retired.
 
 ## Reporting
 

@@ -2,6 +2,17 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 6.0 · 2026-12-30 · A release ends its leads
+
+A major number: leads are no longer kept into the next release.
+
+- **Before:** leads stayed until retired, and archiving needed a yes.
+- **After:** after every release the next release's plans are written down, the leads of that phase are archived without asking, and temporary files are cleared. New leads take the next work.
+- **Why:** finished leads piled up and their long histories cost credit to resume.
+- **Read:** `WORKFLOW.md` "After a release".
+- **On the next request:** if a release went out since the last clearing, do the steps.
+- **Ask first:** nothing.
+
 ### 5.2 · 2026-12-30 · One worker for each lead on the small plan
 
 - **Before:** on the smallest plan, one worker at a time over all teams.

@@ -2,6 +2,15 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 7.1 · 2027-01-02 · Editor checks do not require a live owner demo
+
+- **Before:** an editor turn could be treated as requiring an owner-visible live demo.
+- **After:** run selected editor checks; require a live owner-visible demo only when the owner or project asks for one.
+- **Why:** tests should not wait on a live presentation.
+- **Read:** `WORKFLOW.md`, "Testing and review".
+- **On the next request:** use the editor for selected checks without requiring an owner-visible demo.
+- **Ask first:** nothing.
+
 ### 7.0 · 2027-01-02 · Install missing free tools and continue
 
 A major change: required tooling no longer blocks a task when it can be installed for free.

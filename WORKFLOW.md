@@ -426,7 +426,7 @@ No separate tester session: in each area the member who did not make a thing tes
 3. Another area touched: ask that area's lead now, not after a fail.
 4. Join a queue for what exists only once (editor window, device, test server), only when ready to run: area, commit with `main` merged in, checks. A queue, not time slots: the release lead calls the first as soon as it is free; the one using it says done, and the next is called at once. Not ready or no answer when called: the next goes.
    Areas in the queue that need the same check are combined: ready commits joined, each check once, each area reads its own results; a combined pass also counts as the check that the work runs together. A fail with no clear owner: run them one by one.
-5. In the turn: start, then the picked checks. Read the log, not only the exit code. No repair work.
+5. In the turn: start, then the picked checks. Read the log, not only the exit code. No repair work. Use the editor for selected checks; do not require a live owner-visible demo unless the owner or project explicitly asks for one.
 6. Pass: the product works and has no obvious bug. A broken product (does not start, crash, hang, dead end) or an obvious bug (any user sees it) stops the release and goes back to its area. A minor bug does not: ship, then send it back. Unsure: treat it as obvious. Keep the open minor bugs listed.
 7. Fail: fix in the area, then run again only what failed and what the fix touches.
 8. READY to the release lead: commit, checks run with results, what was not tested.

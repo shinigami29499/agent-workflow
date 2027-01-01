@@ -2,6 +2,17 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 7.0 · 2027-01-02 · Install missing free tools and continue
+
+A major change: required tooling no longer blocks a task when it can be installed for free.
+
+- **Before:** a task stopped when the required MCP or tool was unavailable.
+- **After:** install and configure missing free tooling, then continue; record the installation. Paid tools or services and sign-ins still need the owner's approval.
+- **Why:** missing tooling should not prevent completion when the required tools are free and available to install.
+- **Read:** `WORKFLOW.md`, "One process for every tool".
+- **On the next request:** install required free tools that are missing, then proceed.
+- **Ask first:** paid tools or services and sign-ins.
+
 ### 6.2 · 2027-01-02 · 3D modeling requires Claude or Blender MCP
 
 - **Before:** no shared gate checked whether the session could carry out modeling work.

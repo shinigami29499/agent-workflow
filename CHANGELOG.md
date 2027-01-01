@@ -2,6 +2,15 @@
 
 Newest first. What the rules said before the first entry is in Git history. How to write an entry: `WORKFLOW.md`, "Change logs".
 
+### 6.2 · 2027-01-02 · 3D modeling requires Claude or Blender MCP
+
+- **Before:** no shared gate checked whether the session could carry out modeling work.
+- **After:** modeling proceeds only with a Claude model or working Blender MCP access; otherwise the session stops modeling and records the blocker.
+- **Why:** modeling requires a suitable model or direct Blender access.
+- **Read:** `WORKFLOW.md`, "One process for every tool".
+- **On the next request:** check the model or Blender MCP access before modeling.
+- **Ask first:** nothing.
+
 ### 6.1 · 2026-12-31 · Test only what is complex; a test list and a bug list
 
 - **Before:** checks were picked by what a change touched.
